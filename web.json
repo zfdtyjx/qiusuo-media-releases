@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-22",
   "playDefaults": {
     "introSkipSeconds": 15,
@@ -20,5 +20,5 @@
       "licenseFilter": ["creativecommons", "publicdomain"]
     }
   ],
-  "notes": "本文件只做资源/参数热更新，不下发原生代码；改完直接在发布仓改 web.json 并提升 version 即可。"
+  "notes": "v2（2026-12-22）：配合 1.1.0 双引擎（ExoPlayer 主 + libVLC 兜底）验证资源热更新链路；本文件只做资源/参数热更新，不下发原生代码，只允许白名单键，客户端会做 HTTPS/64KB 上限/禁 .. 路径校验，appReady 握手 10 秒超时自动回滚。"
 }
