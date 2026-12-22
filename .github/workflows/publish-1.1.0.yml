@@ -1,0 +1,30 @@
+name: publish-1.1.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.1.0.apk "$URL"
+          echo "77327168b011042d576f39d3df810aae210366fb0f8a6bc8fad33de5e14eb33c  apk/QiusuoMedia-1.1.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.1.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.1.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.1.0.apk（VLC 兜底引擎，arm64-v8a）"
+          git push origin HEAD:main
