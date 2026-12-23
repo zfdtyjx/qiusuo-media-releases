@@ -1,11 +1,11 @@
 {
-  "version": "1.6.1",
-  "versionCode": 8,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.6.1.apk",
-  "size": 67989461,
-  "sha256": "cc3a927c4f0faea94d4015463b43250325b34284bfc096ce1e324fb88ee843fa",
+  "version": "1.7.0",
+  "versionCode": 9,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.7.0.apk",
+  "size": 68005849,
+  "sha256": "23b712aa4db2a2c28a68f30068c03b9c86581145d50ff776fe0e08798f47b97d",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.6.1 修复：1) 设置页透明覆盖层盖在「我的」页上造成文字/滑条重叠（补不透明底色）；2) 检查更新升级为四源（raw + jsDelivr 主/备用节点），清单等小文本请求 4 秒连接/6 秒读超时快速失败，点按立即提示「正在检查更新…」，全失败明确提示原因。1.6.0 的轻量更新（web.json 侧车 SHA-256 校验、三条件、生效、回滚、升级作废、定时自查）全部保留；单测 196 项全过；签名同 1.1.0~1.6.0 可直接覆盖安装"
+  "notes": "1.7.0 在线记录治理：1) 本地库只显示本地文件与离线缓存，在线播放记录不再混进本地库/最近播放/统计（之前误加的在线视频自动从本地库消失）；2) 可删条目（音乐、离线缓存、在线记录含视频）支持左滑出现红色删除+行尾垃圾桶，确认后删除，行内与确认框显示保存的直链/存放地址；3) 点播在线记录先按 archive.org 重新解析最新直链再播，失败明确提示原因并可左滑删除，不再黑屏；4) 1.6.1 的设置页重叠修复、四源检查更新快速失败与 1.6.0 轻量更新全部保留；单测 202 项全过；签名同前可直接覆盖安装"
 }
