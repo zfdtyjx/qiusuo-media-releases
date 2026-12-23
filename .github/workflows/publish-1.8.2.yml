@@ -1,0 +1,30 @@
+name: publish-1.8.2
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.8.2.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.8.2 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.8.2.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.8.2.apk "$URL"
+          echo "89b3918bb89ed4c5e07512f1871a1c7185f71f7a2ee25061d3b407ac4748c236  apk/QiusuoMedia-1.8.2.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.8.2.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.2.apk
+          git commit -m "release: 添加 QiusuoMedia-1.8.2.apk（画面比例默认修正不裁字幕/竖屏完整显示 + 切后台视频暂停 + 关于页版本同步）"
+          git push origin HEAD:main
