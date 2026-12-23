@@ -1,11 +1,11 @@
 {
-  "version": "1.8.3",
-  "versionCode": 13,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.3.apk",
+  "version": "1.8.4",
+  "versionCode": 14,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.4.apk",
   "size": 68022233,
-  "sha256": "bd364aad0ea62589dfd87dda811531988c39fddc5e4189298adc096da6d2fb72",
+  "sha256": "de1f9fd9fb0ea64598017bf2b71ead4b8642ec612a25705c27e72b59a665b242",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.8.3 修复播放列表自动连播切到下一首后底部播放条/全屏播放页歌名不跟着切的问题：ExoPlayer 收到切歌事件时同步更新当前曲目标题、媒体类型和片头片尾标记（之前 ticker 看到 id 已变就跳过更新，名字一直停在第一首）；单曲循环模式按设定只重复同一首不会切歌，要连播请切顺序/列表循环；1.8.2 及之前全部修复保留，签名同前可覆盖安装"
+  "notes": "1.8.4 全面自检修复：1) 单曲循环模式下点「下一个/上一个」现在真的换歌（之前会被循环模式留在当前首）；播满 3 秒点「上一个」先回本首开头；2) VLC 引擎开播时清空上一部 Exo 视频的画幅记录，避免横竖屏默认比例判断用错数据；3) 关于页版本号说明同步到 1.8.4，修正 1.8.3 修复项被标成 1.8.1/1.8.2 的文案；1.8.0~1.8.3 全部修复保留，单测 222 项全过，签名同前可覆盖安装"
 }
