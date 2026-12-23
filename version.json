@@ -1,11 +1,11 @@
 {
-  "version": "1.8.2",
-  "versionCode": 12,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.2.apk",
+  "version": "1.8.3",
+  "versionCode": 13,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.3.apk",
   "size": 68022233,
-  "sha256": "89b3918bb89ed4c5e07512f1871a1c7185f71f7a2ee25061d3b407ac4748c236",
+  "sha256": "bd364aad0ea62589dfd87dda811531988c39fddc5e4189298adc096da6d2fb72",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.8.2 修复真机反馈：1) 竖屏一律「适应」完整显示整个画面不裁局部；2) 横屏看横向画幅视频(16:9/4:3)默认「铺满」填满屏幕不留大黑边、不裁切不遮烧录字幕，竖屏短视频(9:16)横看用「适应」不放大裁剪，顶栏「比例·…」可手动切适应/铺满/裁剪；3) 切到其他软件或回桌面时正在播放的视频自动暂停（转屏不误暂停；音乐仍可后台播放）；4) 视频播放中保持屏幕常亮不锁屏（1.8.1）；5) 关于页版本号同步显示当前版本；其余 1.8.0 功能保留，单测 222 项全过，签名同前可覆盖安装"
+  "notes": "1.8.3 修复播放列表自动连播切到下一首后底部播放条/全屏播放页歌名不跟着切的问题：ExoPlayer 收到切歌事件时同步更新当前曲目标题、媒体类型和片头片尾标记（之前 ticker 看到 id 已变就跳过更新，名字一直停在第一首）；单曲循环模式按设定只重复同一首不会切歌，要连播请切顺序/列表循环；1.8.2 及之前全部修复保留，签名同前可覆盖安装"
 }
