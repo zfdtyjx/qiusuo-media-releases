@@ -1,0 +1,30 @@
+name: publish-1.6.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.6.0.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.6.0 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.6.0.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.6.0.apk "$URL"
+          echo "930e09188e614fd58881a72eeffe90d8cbe829820f5f64d7a4b66c05c948838f  apk/QiusuoMedia-1.6.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.6.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.6.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.6.0.apk（轻量更新全面落地：sha256侧车/三条件/生效/回滚/作废/定时自查）"
+          git push origin HEAD:main
