@@ -1,0 +1,30 @@
+name: publish-1.5.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.5.0.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.5.0 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.5.0.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.5.0.apk "$URL"
+          echo "09bb685d1b5e488fdbea4b0c21c07728f06160d5b6d5ef3732e3dea250217d7f  apk/QiusuoMedia-1.5.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.5.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.5.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.5.0.apk（全面检查优化：播放记录续播/来源分类/Wi-Fi缓存开关/缓存上限清理/收藏页）"
+          git push origin HEAD:main
