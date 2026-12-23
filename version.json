@@ -1,11 +1,11 @@
 {
-  "version": "1.8.1",
-  "versionCode": 11,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.1.apk",
+  "version": "1.8.2",
+  "versionCode": 12,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.2.apk",
   "size": 68022233,
-  "sha256": "fdf292e6c6bddabced262cc02d57abebb003e34239a697e21ea49249306c97ed",
+  "sha256": "89b3918bb89ed4c5e07512f1871a1c7185f71f7a2ee25061d3b407ac4748c236",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.8.1 修复视频播放时自动锁屏：视频播放页播放期间给窗口加 FLAG_KEEP_SCREEN_ON 保持屏幕常亮，暂停或退出播放页即释放交还系统息屏；1.8.0 全部功能保留（手势亮度/音量/快进、3.5 秒自动隐藏控制层、横屏默认裁剪铺满、智能设片头/片尾同文件夹复用、小窗恢复重播、首次自动扫描一次、A-B 复读、睡眠定时、音乐倍速）；签名同前可直接覆盖安装"
+  "notes": "1.8.2 修复真机反馈：1) 竖屏一律「适应」完整显示整个画面不裁局部；2) 横屏看横向画幅视频(16:9/4:3)默认「铺满」填满屏幕不留大黑边、不裁切不遮烧录字幕，竖屏短视频(9:16)横看用「适应」不放大裁剪，顶栏「比例·…」可手动切适应/铺满/裁剪；3) 切到其他软件或回桌面时正在播放的视频自动暂停（转屏不误暂停；音乐仍可后台播放）；4) 视频播放中保持屏幕常亮不锁屏（1.8.1）；5) 关于页版本号同步显示当前版本；其余 1.8.0 功能保留，单测 222 项全过，签名同前可覆盖安装"
 }
