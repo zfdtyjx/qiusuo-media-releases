@@ -1,0 +1,30 @@
+name: publish-1.8.4c
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.8.4c.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.8.4 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.8.4c.txt)
+          mkdir -p apk
+          curl -L --http1.1 --connect-timeout 15 --speed-limit 30000 --speed-time 25 --retry 4 --retry-delay 5 --retry-all-errors --fail --max-time 300 -o apk/QiusuoMedia-1.8.4.apk "$URL"
+          echo "de1f9fd9fb0ea64598017bf2b71ead4b8642ec612a25705c27e72b59a665b242  apk/QiusuoMedia-1.8.4.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.8.4.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.4.apk
+          git commit -m "release: 添加 QiusuoMedia-1.8.4.apk（全面自检修复）"
+          git push origin HEAD:main
