@@ -1,0 +1,30 @@
+name: publish-1.8.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.8.0.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.8.0 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.8.0.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.8.0.apk "$URL"
+          echo "545f6c59d9c0a11ec744649cde57f464712e8f0c39f38aac3c4b500250b05dba  apk/QiusuoMedia-1.8.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.8.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.8.0.apk（手势/自动隐藏/智能跳片头片尾/横屏满屏/小窗恢复/首次扫描）"
+          git push origin HEAD:main
