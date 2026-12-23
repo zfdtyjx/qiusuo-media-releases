@@ -1,11 +1,11 @@
 {
-  "version": "1.6.0",
-  "versionCode": 7,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.6.0.apk",
-  "size": 67989465,
-  "sha256": "930e09188e614fd58881a72eeffe90d8cbe829820f5f64d7a4b66c05c948838f",
+  "version": "1.6.1",
+  "versionCode": 8,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.6.1.apk",
+  "size": 67989461,
+  "sha256": "cc3a927c4f0faea94d4015463b43250325b34284bfc096ce1e324fb88ee843fa",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.6.0 轻量更新（web.json 资源覆盖层）真正落地，按软件开发框架第 3/5/6/10/11 条补齐：1) 轻量清单加侧车 web.json.sha256（大小+SHA-256 逐文件校验，正文+侧车 raw 与 jsDelivr 双源各自校验），不符整包拒收；2) 用 UpdatePolicy.canUseWebUpdate 三条件判定：清单 versionName(1.6.1) ≥ 最新安装包(1.6.0)、baselineVersion(1.6.0)=手机当前内容版本、minAppVersion(1.6.0) 满足，才走轻量，否则只走完整包；3) 握手 appReady 成功后配置真正生效：片头片尾/默认播放模式/默认倍速、分类维度顺序、在线源地址；4) 覆盖前备份上一版（只留一版），10 秒未握手回滚到上一版，无备份才退回内置；5) 覆盖层绑定安装包版本，APK 升级后旧覆盖层自动作废；6) 启动自查 + 每 6 小时定时自查；10 秒超时回滚与互斥守卫、进度面板沿用。单测 187 → 196 项全过。签名同 1.1.0~1.5.0 可直接覆盖安装"
+  "notes": "1.6.1 修复：1) 设置页透明覆盖层盖在「我的」页上造成文字/滑条重叠（补不透明底色）；2) 检查更新升级为四源（raw + jsDelivr 主/备用节点），清单等小文本请求 4 秒连接/6 秒读超时快速失败，点按立即提示「正在检查更新…」，全失败明确提示原因。1.6.0 的轻量更新（web.json 侧车 SHA-256 校验、三条件、生效、回滚、升级作废、定时自查）全部保留；单测 196 项全过；签名同 1.1.0~1.6.0 可直接覆盖安装"
 }
