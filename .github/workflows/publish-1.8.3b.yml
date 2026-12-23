@@ -1,0 +1,30 @@
+name: publish-1.8.3b
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.8.3b.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.8.3 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.8.3b.txt)
+          mkdir -p apk
+          curl -L --retry 2 --retry-delay 3 --fail --max-time 420 -o apk/QiusuoMedia-1.8.3.apk "$URL"
+          echo "bd364aad0ea62589dfd87dda811531988c39fddc5e4189298adc096da6d2fb72  apk/QiusuoMedia-1.8.3.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.8.3.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.3.apk
+          git commit -m "release: 添加 QiusuoMedia-1.8.3.apk（自动连播切歌同步歌名）"
+          git push origin HEAD:main
