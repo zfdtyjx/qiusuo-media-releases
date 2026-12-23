@@ -1,0 +1,30 @@
+name: publish-1.7.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.7.0.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.7.0 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.7.0.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.7.0.apk "$URL"
+          echo "23b712aa4db2a2c28a68f30068c03b9c86581145d50ff776fe0e08798f47b97d  apk/QiusuoMedia-1.7.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.7.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.7.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.7.0.apk（在线记录治理：本地库隔离/左滑删除/显示链接/重解析直链）"
+          git push origin HEAD:main
