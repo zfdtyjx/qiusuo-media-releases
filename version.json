@@ -1,11 +1,11 @@
 {
-  "version": "1.8.4",
-  "versionCode": 14,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.4.apk",
-  "size": 68022233,
-  "sha256": "de1f9fd9fb0ea64598017bf2b71ead4b8642ec612a25705c27e72b59a665b242",
+  "version": "1.8.5",
+  "versionCode": 15,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.5.apk",
+  "size": 68038613,
+  "sha256": "e2a6a2d0c59bf5f83fb8419caac6d37dd2c7bacba54ad2590f7fbffb4e2dd0ab",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-23",
-  "notes": "1.8.4 全面自检修复：1) 单曲循环模式下点「下一个/上一个」现在真的换歌（之前会被循环模式留在当前首）；播满 3 秒点「上一个」先回本首开头；2) VLC 引擎开播时清空上一部 Exo 视频的画幅记录，避免横竖屏默认比例判断用错数据；3) 关于页版本号说明同步到 1.8.4，修正 1.8.3 修复项被标成 1.8.1/1.8.2 的文案；1.8.0~1.8.3 全部修复保留，单测 222 项全过，签名同前可覆盖安装"
+  "notes": "1.8.5 修复更新链路两处硬故障：1) 点「下载并安装」毫无反应——旧代码先清空 newVersion 再读它，读到 null 直接 return，既不弹进度也不发请求；现在显式传版本信息，点击即弹进度、真实下载、断点续传、大小+SHA-256 校验；2) 点「检查更新」毫无反应——jsDelivr 镜像用了 @main 路径命中分支级长缓存（实测返回 1.1.0/1.6.0 旧清单），加上四源串行最坏等 40 秒、提示只有 2.6 秒 toast；现在六源并行（raw + jsDelivr 三节点 + gh-proxy + ghproxy.net，全部不带 @main），最坏约 6 秒出结果，检查状态常驻显示并自动弹六源明细，失败可一键用浏览器打开发布页；完整包下载也走多源换源重试。另修安装包残留：每次启动清空私有缓存里的历史 APK，不再每版白占 60~70MB。单测 222 项全过，签名同前可覆盖安装"
 }
