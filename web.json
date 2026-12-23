@@ -1,6 +1,9 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-22",
+  "version": 3,
+  "versionName": "1.6.1",
+  "baselineVersion": "1.6.0",
+  "minAppVersion": "1.6.0",
+  "updatedAt": "2026-12-23",
   "playDefaults": {
     "introSkipSeconds": 15,
     "outroSkipSeconds": 10,
@@ -20,5 +23,5 @@
       "licenseFilter": ["creativecommons", "publicdomain"]
     }
   ],
-  "notes": "v2（2026-12-22）：配合 1.1.0 双引擎（ExoPlayer 主 + libVLC 兜底）验证资源热更新链路；本文件只做资源/参数热更新，不下发原生代码，只允许白名单键，客户端会做 HTTPS/64KB 上限/禁 .. 路径校验，appReady 握手 10 秒超时自动回滚。"
+  "notes": "v3（2026-12-23）：面向 1.6.0 的轻量资源更新。versionName=1.6.1、baselineVersion=1.6.0（必须等于手机当前内容版本）、minAppVersion=1.6.0；配合同目录 web.json.sha256（sha256+size）逐文件校验；只含白名单参数键（播放默认值/分类维度顺序/在线源地址），不下发任何原生代码；握手成功才生效，10 秒未就绪回滚到上一版，APK 升级后自动作废。"
 }
