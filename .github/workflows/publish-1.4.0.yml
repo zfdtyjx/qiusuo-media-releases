@@ -1,0 +1,30 @@
+name: publish-1.4.0
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.4.0.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.4.0 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.4.0.txt)
+          mkdir -p apk
+          curl -L --retry 3 --fail --max-time 600 -o apk/QiusuoMedia-1.4.0.apk "$URL"
+          echo "c9ea3861286cf127fb343262d0ed85f524720a2f64820231ad8b28d5feb5ae23  apk/QiusuoMedia-1.4.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.4.0.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.4.0.apk
+          git commit -m "release: 添加 QiusuoMedia-1.4.0.apk（音乐/缓存删除 + 在线视频禁下载 + 缓存地址管理）"
+          git push origin HEAD:main
