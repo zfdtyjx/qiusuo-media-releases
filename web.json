@@ -1,8 +1,8 @@
 {
-  "version": 4,
-  "versionName": "1.6.2",
-  "baselineVersion": "1.6.1",
-  "minAppVersion": "1.6.1",
+  "version": 5,
+  "versionName": "1.7.1",
+  "baselineVersion": "1.7.0",
+  "minAppVersion": "1.7.0",
   "updatedAt": "2026-12-23",
   "playDefaults": {
     "introSkipSeconds": 15,
@@ -23,5 +23,5 @@
       "licenseFilter": ["creativecommons", "publicdomain"]
     }
   ],
-  "notes": "v4（2026-12-23）：面向 1.6.1 的轻量资源更新。versionName=1.6.2、baselineVersion=1.6.1（必须等于手机当前内容版本）、minAppVersion=1.6.1；配合同目录 web.json.sha256（sha256+size）逐文件校验；只含白名单参数键，不下发任何原生代码；握手成功才生效，10 秒未就绪回滚到上一版，APK 升级后自动作废。"
+  "notes": "v5（2026-12-23）：面向 1.7.0 的轻量资源更新。versionName=1.7.1、baselineVersion=1.7.0（必须等于手机当前内容版本）、minAppVersion=1.7.0；配合同目录 web.json.sha256（sha256+size）逐文件校验；只含白名单参数键，不下发任何原生代码；握手成功才生效，10 秒未就绪回滚到上一版，APK 升级后自动作废。"
 }
