@@ -1,0 +1,30 @@
+name: publish-1.8.4
+
+on:
+  push:
+    paths:
+      - ".release/apk-source-1.8.4.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载并校验 1.8.4 APK 后提交入库
+        run: |
+          set -euo pipefail
+          URL=$(tr -d '\r\n' < .release/apk-source-1.8.4.txt)
+          mkdir -p apk
+          curl -L --retry 2 --retry-delay 3 --fail --max-time 420 -o apk/QiusuoMedia-1.8.4.apk "$URL"
+          echo "de1f9fd9fb0ea64598017bf2b71ead4b8642ec612a25705c27e72b59a665b242  apk/QiusuoMedia-1.8.4.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.8.4.apk
+          git config user.name "qiusuo-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.4.apk
+          git commit -m "release: 添加 QiusuoMedia-1.8.4.apk（全面自检修复：单曲循环手动切歌、VLC 画幅记录、关于页版本说明）"
+          git push origin HEAD:main
