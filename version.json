@@ -1,11 +1,11 @@
 {
-  "version": "1.1.0",
-  "versionCode": 2,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.1.0.apk",
-  "size": 67940277,
-  "sha256": "77327168b011042d576f39d3df810aae210366fb0f8a6bc8fad33de5e14eb33c",
+  "version": "1.2.0",
+  "versionCode": 3,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.2.0.apk",
+  "size": 67956665,
+  "sha256": "bc2174f21e0832e3a47162ec05f074dcf8bbc5311054131a06a02df80905b584",
   "minAppVersion": "1.0.0",
   "channel": "stable",
-  "publishedAt": "2026-12-22",
-  "notes": "1.1.0 万能播放：新增 VideoLAN libVLC 开源兜底引擎（AVI/WMV/ASF/RM/RMVB/APE/图形字幕等 ExoPlayer 解不了的格式，解码失败自动切 VLC 续播）；新增 web.json 资源热更新校验 + appReady 握手 + 10 秒超时回滚；修复重构单测 145 项全过。注意：本版换了签名证书且仅支持 64 位手机（arm64-v8a，APK 约 65MB），已装 1.0.0 的需先卸载再装"
+  "publishedAt": "2026-12-23",
+  "notes": "1.2.0 新增视频横屏播放：顶栏「横屏/竖屏」按钮一键切换，锁传感器横屏（正/反横屏随重力切换），横屏自动隐藏状态栏和导航栏沉浸式全屏，横屏控制栏收紧少挡画面，退出播放页恢复跟随系统；规则类 ScreenOrientationPolicy 新增 10 项单测，累计 155 项全过。签名与 1.1.0 相同，可直接覆盖安装（1.0.0 用户需先卸载）"
 }
