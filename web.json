@@ -1,8 +1,8 @@
 {
-  "version": 14,
-  "versionName": "1.8.9",
-  "baselineVersion": "1.8.8",
-  "minAppVersion": "1.8.8",
+  "version": 15,
+  "versionName": "1.9.1",
+  "baselineVersion": "1.9.0",
+  "minAppVersion": "1.9.0",
   "updatedAt": "2026-12-25",
   "playDefaults": {
     "introSkipSeconds": 15,
@@ -23,5 +23,5 @@
       "licenseFilter": ["creativecommons", "publicdomain"]
     }
   ],
-  "notes": "v14（2026-12-25）：配 1.8.8 播放列表版的轻量覆盖层。baselineVersion=1.8.8、minAppVersion=1.8.8，装 1.8.8 的机器满足三条件可直接走增量；只含白名单参数键，不下发原生代码；appReady 握手 10 秒未就绪自动回滚上一版，APK 升级后旧覆盖层自动作废。"
+  "notes": "v15（2026-12-25）：配 1.9.0 贴地址播放版的轻量覆盖层。baselineVersion=1.9.0、minAppVersion=1.9.0，装 1.9.0 的机器满足三条件可直接走增量；只含白名单参数键，不下发原生代码；appReady 握手 10 秒未就绪自动回滚上一版，APK 升级后旧覆盖层自动作废。"
 }

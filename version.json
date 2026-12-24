@@ -1,11 +1,11 @@
 {
-  "version": "1.8.8",
-  "versionCode": 18,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.8.apk",
-  "size": 68054997,
-  "sha256": "79ec7c6c291037e3f7eb7cf562fd967a01f7317f673c808402bcf464ca56495b",
+  "version": "1.9.0",
+  "versionCode": 19,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.0.apk",
+  "size": 68055001,
+  "sha256": "d4b091a874b5b293a13f92f0298e628a7194d8ca3668da1dea55b4f4e884417d",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-25",
-  "notes": "1.8.8 播放列表收尾：视频播放页左下角原来还印着「队列 N 条」，统一改叫「播放列表 N 条」，全应用不再出现「队列」这个行话。功能与 1.8.7 相同——顶部总条数/总时长/正在播第几条、进页面定位到正在播放那首、右侧「定位播放中」、每行 ⋮ 可立即播放/上移一格/下移一格/从列表里拿掉（不删文件）、右上「清空」带确认（停播并清空列表，文件收藏缓存都不动）、正在播放主色高亮并标「正在播放/已暂停」；改列表时 ExoPlayer 播放列表同步换位或删项，不会「列表里没了、声音还在响」。1.8.6 在线封面与中文类型、1.8.5 更新链路修复与安装包清理全部保留。单测 236 项全过，签名同前可覆盖安装"
+  "notes": "1.9.0 自己贴地址就能播：在线页顶部新增「自己贴地址播放」——把 http 直链、.m3u8 直播、rtsp 摄像头、局域网媒体库地址（如 192.168.1.10:8096/...）粘进去点播放就行。软件不猜源站结构，统一交给 VLC 兼容引擎，不挑容器格式；标题自动取地址最后一段（去扩展名、下划线变空格），类型按扩展名判音乐或视频，播过的在「我的」里留一条在线记录可删。只有 Internet Archive 的 /download/ 直链才会在播放前重新解析，别家地址原样播，不再被误当成 archive 条目去解析失败。1.8.8 的播放列表、1.8.6 的在线封面中文类型、1.8.5 的更新链路修复全部保留。单测 243 项全过，签名同前可覆盖安装"
 }
