@@ -1,11 +1,11 @@
 {
-  "version": "1.8.5",
-  "versionCode": 15,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.5.apk",
-  "size": 68038613,
-  "sha256": "e2a6a2d0c59bf5f83fb8419caac6d37dd2c7bacba54ad2590f7fbffb4e2dd0ab",
+  "version": "1.8.6",
+  "versionCode": 16,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.8.6.apk",
+  "size": 68055001,
+  "sha256": "913878ee09f5d2eadd00fd283aaf619a1b88ee1bf4b2355bc6b0256838dbd393",
   "minAppVersion": "1.0.0",
   "channel": "stable",
-  "publishedAt": "2026-12-23",
-  "notes": "1.8.5 修复更新链路两处硬故障：1) 点「下载并安装」毫无反应——旧代码先清空 newVersion 再读它，读到 null 直接 return，既不弹进度也不发请求；现在显式传版本信息，点击即弹进度、真实下载、断点续传、大小+SHA-256 校验；2) 点「检查更新」毫无反应——jsDelivr 镜像用了 @main 路径命中分支级长缓存（实测返回 1.1.0/1.6.0 旧清单），加上四源串行最坏等 40 秒、提示只有 2.6 秒 toast；现在六源并行（raw + jsDelivr 三节点 + gh-proxy + ghproxy.net，全部不带 @main），最坏约 6 秒出结果，检查状态常驻显示并自动弹六源明细，失败可一键用浏览器打开发布页；完整包下载也走多源换源重试。另修安装包残留：每次启动清空私有缓存里的历史 APK，不再每版白占 60~70MB。单测 222 项全过，签名同前可覆盖安装"
+  "publishedAt": "2026-12-24",
+  "notes": "1.8.6 在线源看得懂了：每个条目改成带封面的卡片——左侧 Internet Archive 官方缩略图（加载失败自动退回类型图标，不会显示空白），标题下面一行中文小字「年份 · 中文类型 · 时长 · 作者」，再下面两行简介预览，没简介就写明没有简介。英文主题词用离线词表翻中文（约 80 个：恐怖/默片/黑色电影/新闻纪录片/爵士/乡村/广播等，包含匹配取最长，Film Noir 不会误标成默片），不联网翻译（MyMemory 当日 429、Google 翻译连不通，硬挂会变成点了没反应）。在线页标签改成「老电影·纪录片」「老唱片·广播」并注明这是公有领域老片库不是当下新剧。1.8.5 的检查更新/下载修复、安装包清理全部保留。单测 228 项全过，签名同前可覆盖安装"
 }
