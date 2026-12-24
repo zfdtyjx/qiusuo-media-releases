@@ -1,0 +1,31 @@
+name: publish-1.8.6
+on:
+  push:
+    paths:
+      - '.release/apk-source-1.8.6.txt'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK
+        run: |
+          URL=$(cat .release/apk-source-1.8.6.txt)
+          mkdir -p apk
+          for i in 1 2 3 4; do
+            if curl -L --http1.1 --connect-timeout 15 --speed-limit 30000 --speed-time 25 --retry 4 --retry-delay 5 --retry-all-errors --fail --max-time 300 -o apk/QiusuoMedia-1.8.6.apk "$URL"; then break; fi
+            sleep 10
+          done
+          ls -l apk/QiusuoMedia-1.8.6.apk
+      - name: Verify SHA-256
+        run: |
+          echo "913878ee09f5d2eadd00fd283aaf619a1b88ee1bf4b2355bc6b0256838dbd393  apk/QiusuoMedia-1.8.6.apk" | sha256sum -c -
+      - name: Commit
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.8.6.apk
+          git commit -m "release: QiusuoMedia-1.8.6.apk" || echo "nothing to commit"
+          git push
