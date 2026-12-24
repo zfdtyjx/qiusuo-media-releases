@@ -1,11 +1,11 @@
 {
-  "version": "1.9.0",
-  "versionCode": 19,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.0.apk",
+  "version": "1.9.1",
+  "versionCode": 20,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.1.apk",
   "size": 68055001,
-  "sha256": "d4b091a874b5b293a13f92f0298e628a7194d8ca3668da1dea55b4f4e884417d",
+  "sha256": "b59a08db3416c58285b62039ca9fe275cbbb9991fe54077d9ec153e56a5884e1",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-25",
-  "notes": "1.9.0 自己贴地址就能播：在线页顶部新增「自己贴地址播放」——把 http 直链、.m3u8 直播、rtsp 摄像头、局域网媒体库地址（如 192.168.1.10:8096/...）粘进去点播放就行。软件不猜源站结构，统一交给 VLC 兼容引擎，不挑容器格式；标题自动取地址最后一段（去扩展名、下划线变空格），类型按扩展名判音乐或视频，播过的在「我的」里留一条在线记录可删。只有 Internet Archive 的 /download/ 直链才会在播放前重新解析，别家地址原样播，不再被误当成 archive 条目去解析失败。1.8.8 的播放列表、1.8.6 的在线封面中文类型、1.8.5 的更新链路修复全部保留。单测 243 项全过，签名同前可覆盖安装"
+  "notes": "1.9.1 修「发了新版手机却收不到轻量更新」：GitHub 上 web.json（正文）和 web.json.sha256（指纹）各自有独立缓存，经常一前一后不同步，旧逻辑按「同一个源里正文配同一个源里的指纹」校验，只要两源都没配上就整包拒绝，表现就是轻量更新永久失效。现在改成交叉配对校验：两个源各拉正文、各拉指纹，四种组合里任意一组 sha256 对得上就采用，校验强度不降，但不会再被单一源缓存不同步卡死。轻量增量三条件（清单版本不低于已装包、基线版本等于当前内容版本、满足 minAppVersion）不变，不满足就老实走完整包断点续传。1.9.0 的贴地址播放、1.8.8 的播放列表全部保留，单测 243 项全过，签名同前可覆盖安装"
 }
