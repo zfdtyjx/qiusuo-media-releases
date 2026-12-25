@@ -1,11 +1,11 @@
 {
-  "version": "1.9.1",
-  "versionCode": 20,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.1.apk",
-  "size": 68055001,
-  "sha256": "b59a08db3416c58285b62039ca9fe275cbbb9991fe54077d9ec153e56a5884e1",
+  "version": "1.9.2",
+  "versionCode": 21,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.2.apk",
+  "size": 68071385,
+  "sha256": "6b04d2a4c9ef73277d46bbede625d7b705bd892944b15e89f808e89eabcd22f5",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-25",
-  "notes": "1.9.1 修「发了新版手机却收不到轻量更新」：GitHub 上 web.json（正文）和 web.json.sha256（指纹）各自有独立缓存，经常一前一后不同步，旧逻辑按「同一个源里正文配同一个源里的指纹」校验，只要两源都没配上就整包拒绝，表现就是轻量更新永久失效。现在改成交叉配对校验：两个源各拉正文、各拉指纹，四种组合里任意一组 sha256 对得上就采用，校验强度不降，但不会再被单一源缓存不同步卡死。轻量增量三条件（清单版本不低于已装包、基线版本等于当前内容版本、满足 minAppVersion）不变，不满足就老实走完整包断点续传。1.9.0 的贴地址播放、1.8.8 的播放列表全部保留，单测 243 项全过，签名同前可覆盖安装"
+  "notes": "1.9.2 播放页能看时间了：视频播放时点一下画面唤出控制层，顶栏最右侧直接显示「现在 14:07」，横屏全屏（状态栏是隐藏的）也不用退出去瞄手机状态栏；音乐全屏播放页顶栏右上角常显同一个时钟。时钟只在整分钟那一刻刷一次，不是每秒轮询，控制层收起后停止刷新，展开立刻显示上次取到的时间。时间格式与刷新间隔抽成纯策略类 ClockFormatPolicy 并有单测覆盖。1.9.1 的轻量更新跨源交叉校验、1.9.0 的贴地址播放、1.8.8 的播放列表全部保留，单测 248 项全过，签名同前可覆盖安装"
 }
