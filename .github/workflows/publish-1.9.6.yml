@@ -1,0 +1,43 @@
+name: publish-1.9.6
+on:
+  push:
+    paths:
+      - '.release/apk-source-1.9.6.txt'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install aria2
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq aria2
+      - name: Download APK from any mirror (multi-connection)
+        run: |
+          mkdir -p apk
+          ok=0
+          for URL in $(cat .release/apk-source-1.9.6.txt); do
+            echo "== try $URL"
+            for attempt in 1 2 3; do
+              rm -f apk/QiusuoMedia-1.9.6.apk
+              if aria2c -x 8 -s 8 -k 1M --max-tries=2 --timeout=120 --connect-timeout=30 --summary-interval=30 --console-log-level=warn -d apk -o QiusuoMedia-1.9.6.apk "$URL"; then
+                sz=$(stat -c %s apk/QiusuoMedia-1.9.6.apk 2>/dev/null || echo 0)
+                echo "downloaded $sz bytes"
+                if [ "$sz" = "68071385" ]; then ok=1; break 2; fi
+              fi
+              echo "attempt $attempt failed"; sleep 10
+            done
+          done
+          echo "ok=$ok"
+          [ "$ok" = "1" ]
+      - name: Verify SHA-256
+        run: |
+          echo "58c9fb335f71baa2d9bf0bc45cdf3790d9a7288c8deb160bb5a96c00e36e56a6  apk/QiusuoMedia-1.9.6.apk" | sha256sum -c -
+      - name: Commit
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.9.6.apk
+          git commit -m "release: QiusuoMedia-1.9.6.apk (video delete + notification tap to open)" || echo "nothing to commit"
+          git push
