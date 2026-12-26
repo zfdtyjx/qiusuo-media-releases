@@ -1,11 +1,11 @@
 {
-  "version": "1.9.6",
-  "versionCode": 25,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.6.apk",
+  "version": "1.9.7",
+  "versionCode": 26,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.9.7.apk",
   "size": 68071385,
-  "sha256": "58c9fb335f71baa2d9bf0bc45cdf3790d9a7288c8deb160bb5a96c00e36e56a6",
+  "sha256": "40bd84eba5b089b226ee70ca6f808c7e6d850ab74eb64cb17e376440ec892354",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-26",
-  "notes": "1.9.6 两处：① 视频也能删了——以前只有音乐行有垃圾桶、能左滑删除，本地视频被写死成「请去系统相册删」，等于没有删除功能。现在本地视频、视频离线缓存、视频在线记录同样有行尾垃圾桶和左滑删除，确认框写明「该视频文件」不串成音乐；点确认后由系统自带的删除确认接手，用户点同意才真删，删的正好是正在播的那条会自动停播。② 通知栏/锁屏那条播放卡片点了没反应——以前 MediaSession 没设 sessionActivity，点它只操作播放不回 App。现在点卡片直接回到求索影音正在播的那一页。1.9.5 的离开播放页暂停视频、1.9.4 的同剧按集连播、1.9.3 的画面比例固定、1.9.2 的播放页时钟全部保留，全量 272 项单测全过，签名同前可覆盖安装"
+  "notes": "1.9.7 一条：桌面那个大媒体卡片、顶部胶囊/通知栏那条播放条，点了都回不到软件——根子在两点：① MediaSession 虽然设了 sessionActivity，但华为/荣耀的媒体播控中心和胶囊不一定认，通知本体没硬写 contentIntent；② MainActivity 是 singleTask，被通知唤起时只走 onNewIntent，之前没处理，界面就停在原来那一页，看着像「点了没反应」。现在：通知生成时强制重写 contentIntent，并多给一个「回到求索影音」按钮；被唤起时读 extra 直接落到正在播的那一页（视频自动续播）。1.9.6 的视频删除、1.9.5 的离开播放页暂停、1.9.4 的同剧连播、1.9.3 的画面比例固定、1.9.2 的播放页时钟全部保留，272 项单测全过，签名同前可覆盖安装"
 }
