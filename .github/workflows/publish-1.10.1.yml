@@ -1,0 +1,52 @@
+name: publish-apk-1.10.1
+
+on:
+  push:
+    paths:
+      - '.release/apk-source-1.10.1.txt'
+      - '.github/workflows/publish-1.10.1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch apk from cdn mirrors
+        run: |
+          set -eux
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2
+          mkdir -p apk
+          TARGET=68087765
+          for u in $(grep -v '^#' .release/apk-source-1.10.1.txt | sed '/^[[:space:]]*$/d'); do
+            echo "try $u"
+            aria2c -x 8 -s 8 -k 1M --max-tries=2 --timeout=120 --connect-timeout=30 \
+              --allow-overwrite=true --auto-file-renaming=false \
+              -d apk -o QiusuoMedia-1.10.1.apk "$u" || true
+            if [ -f apk/QiusuoMedia-1.10.1.apk ]; then
+              sz=$(stat -c%s apk/QiusuoMedia-1.10.1.apk)
+              echo "got size=$sz"
+              if [ "$sz" = "$TARGET" ]; then break; fi
+              rm -f apk/QiusuoMedia-1.10.1.apk
+            fi
+          done
+          test -f apk/QiusuoMedia-1.10.1.apk
+
+      - name: verify sha256
+        run: |
+          echo "d5cc3e87e3d45072a52f80f4d25e988156884c8c48d2c546a01c6317ec26c7a2  apk/QiusuoMedia-1.10.1.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.10.1.apk
+
+      - name: commit apk
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add apk/QiusuoMedia-1.10.1.apk
+          git commit -m "apk: QiusuoMedia 1.10.1 (30)" || echo "nothing"
+          git push
