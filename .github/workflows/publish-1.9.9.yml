@@ -40,7 +40,7 @@ jobs:
 
       - name: verify sha256
         run: |
-          echo "6919b30f6b73a4c20871d9e0a28e0264eb09925354f0ef1295fa3b669c780a0d  apk/QiusuoMedia-1.9.9.apk" | sha256sum -c -
+          echo "9463c86bfb5c1f95fa13cafec776bfc205ee09d3441ac965f1eb105fe1fa8ec6  apk/QiusuoMedia-1.9.9.apk" | sha256sum -c -
           ls -l apk/QiusuoMedia-1.9.9.apk
 
       - name: commit apk
@@ -48,5 +48,5 @@ jobs:
           git config user.name "qiusuo-bot"
           git config user.email "bot@users.noreply.github.com"
           git add apk/QiusuoMedia-1.9.9.apk
-          git commit -m "apk: QiusuoMedia 1.9.9 (28) - keep queue, no truncation on series play"
+          git commit -m "apk: QiusuoMedia 1.9.9 (28) final" || echo "nothing to commit"
           git push
