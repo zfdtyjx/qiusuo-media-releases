@@ -1,3 +1,4 @@
 # QiusuoMedia 1.9.9 apk 中转源（豆包 CDN 短链），按顺序试，精确字节 68087765 即命中
-https://aka.doubaocdn.com/s/Vcs6SPaE1t
-https://aka.doubaocdn.com/s/RUKLYUPixI
+# 重新出包：修了「点了某集后播放列表被截成只剩同剧几集」的副作用
+https://aka.doubaocdn.com/s/BLp87GKha6
+https://aka.doubaocdn.com/s/sRJ2OsDVgu
