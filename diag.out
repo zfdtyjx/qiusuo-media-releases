@@ -1,39 +1,33 @@
-url=https://aka.doubaocdn.com/s/OUGSgyWbv9
-date=Mon Dec 28 12:27:54 UTC 2026
+url=https://envs.sh/5wGNYs49.bin
+date=Mon Dec 28 12:34:46 UTC 2026
 --- head ---
-HTTP/2 404 
-server: volc-dcdn
-date: Mon, 28 Dec 2026 12:27:55 GMT
-x-tt-logid: 202612282027554ED0FA43A8C3641FE633
-server-timing: inner; dur=5, cdn-cache;desc=MISS, origin;dur=198, edge;dur=0, tt_agw; dur=0
-strict-transport-security: max-age=31536000; includeSubDomains
-x-tt-trace-host: 01c97b29dfc3d87c50ce4b4299f42e8f19dfae8bd16e7feacade731f2451e9b540ada68016a10fac2bf17abefdb5ea31bada723b42221da956fb18e2744a8431c3b153f9064f802c363b468b19f1f2c3a85680f409377045bd4fb4006ecd809feaac3e3cef009c4cd6db7e871694a9cc11
-x-tt-trace-tag: id=5
-x-tt-trace-id: 00-2612282027554ED0FA43A8C3641FE633-221027DD6255EF38-00
-x-tt-timestamp: 1798460875.964
-via: n107-155-001-247.oversea-US-LAX7.Creative
-x-request-ip: 3.41.210.120
-x-dsa-trace-id: 1798460875d79ebb303d671e897e824b9408ad6aca
-x-dsa-origin-status: 404
+HTTP/2 200 
+access-control-allow-origin: *
+access-control-expose-headers: *
+cache-control: no-store
+content-disposition: attachment; filename="q00"
+content-security-policy: default-src 'none'; sandbox
+content-type: application/octet-stream
+date: Mon, 28 Dec 2026 12:34:46 GMT
+x-content-type-options: nosniff
+x-expires: 1801077055425
+content-length: 9500000
 
 --- head with UA ---
-HTTP/2 404 
-server: volc-dcdn
-date: Mon, 28 Dec 2026 12:27:56 GMT
-x-tt-logid: 20261228202756D3C0142ADF7F4A1CCB9D
-server-timing: inner; dur=10, cdn-cache;desc=MISS, origin;dur=247, edge;dur=0, tt_agw; dur=0
-strict-transport-security: max-age=31536000; includeSubDomains
-x-tt-trace-host: 015efd214cddc90ebe458f8d17542500f9b52638d5f2cd63c0fe621c929247fd39b2baa1b88480c5ac8c06186b0f8d52461df1c69d6a2d0eed1782a835b166c3e74ea8bce7567f8ceadd2eb0c96a3dc4db
-x-tt-trace-tag: id=5
-x-tt-trace-id: 00-261228202756D3C0142ADF7F4A1CCB9D-44841E08073FAB55-00
-x-tt-timestamp: 1798460876.318
-via: n098-096-213-026.oversea-US-MIO2.Creative
-x-request-ip: 3.41.210.120
-x-dsa-trace-id: 179846087617af9674e03721299da0ce5822483f60
-x-dsa-origin-status: 404
+HTTP/2 200 
+access-control-allow-origin: *
+access-control-expose-headers: *
+cache-control: no-store
+content-disposition: attachment; filename="q00"
+content-security-policy: default-src 'none'; sandbox
+content-type: application/octet-stream
+date: Mon, 28 Dec 2026 12:34:47 GMT
+x-content-type-options: nosniff
+x-expires: 1801077055425
+content-length: 9500000
 
 --- range 0-1023 ---
-range-ok 2
+range-ok 9500000
 --- dns ---
-2607:a400:c:312::9 l7-online-self-max-v6.s.dsa.cdnbuild.net aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com aka.doubaocdn.com.c.dsa.cdnbuild.net
-2604:980:3007:124::2a l7-online-self-max-v6.s.dsa.cdnbuild.net aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com aka.doubaocdn.com.c.dsa.cdnbuild.net
+2404:2280:180:0:3::d aka.doubaocdn.com.230b2a2545cfa773.queniuck.com aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com
+2404:2280:180:0:3::c aka.doubaocdn.com.230b2a2545cfa773.queniuck.com aka.doubaocdn.com aka.doubaocdn.com.bytedns3.com
