@@ -1,0 +1,89 @@
+name: publish-1.12.5
+
+on:
+  push:
+    paths:
+      - '.release/apk-1.12.5.txt'
+      - '.github/workflows/publish-1.12.5.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-1.12.5
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: download parts one by one
+        run: |
+          set -eux
+          mkdir -p parts apk
+          while read -r name url want; do
+            for try in 1 2 3 4 5 6 7 8; do
+              if curl -fL --connect-timeout 20 --max-time 600 -o "parts/$name" "$url" \
+                 && [ "$(stat -c%s parts/$name)" = "$want" ]; then
+                echo "ok $name $(stat -c%s parts/$name)"
+                break
+              fi
+              echo "retry $name try=$try" >&2
+              sleep 5
+              if [ "$try" = "8" ]; then exit 1; fi
+            done
+            sleep 3
+          done < <(grep -E '^q[0-9]+ https://' .release/apk-1.12.5.txt)
+          cat parts/q00 parts/q01 parts/q02 parts/q03 parts/q04 parts/q05 parts/q06 parts/q07 > apk/QiusuoMedia-1.12.5.apk
+          echo "total=$(stat -c%s apk/QiusuoMedia-1.12.5.apk)"
+          test "$(stat -c%s apk/QiusuoMedia-1.12.5.apk)" = "68186105"
+          echo "566dc892a078fed926738888f33addf780341869acdfb28616597e76feb5a2af  apk/QiusuoMedia-1.12.5.apk" | sha256sum -c -
+      - name: commit apk (留上一版 1.12.4 + 当前 1.12.5)
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in apk/QiusuoMedia-*.apk; do
+            case "$f" in
+              apk/QiusuoMedia-1.12.4.apk|apk/QiusuoMedia-1.12.5.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l apk
+          git add -A apk
+          git commit -m "apk: QiusuoMedia 1.12.5 (37) 电子书自动扫描+归类去重" || echo nothing
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break || sleep 5
+          done
+
+  src:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: zfdtyjx/qiusuo-media
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: src
+      - name: fetch source overlay
+        run: |
+          set -eux
+          mkdir -p ov
+          U=https://envs.sh/E957GBhD.zip
+          for try in 1 2 3 4 5 6; do
+            curl -fL --connect-timeout 20 --max-time 300 -o ov/src.zip "$U" && [ -s ov/src.zip ] && break || sleep 8
+          done
+          test -s ov/src.zip
+          echo "92abc1ddb58b886586bc2da79d3ac070ef5f337bacca029fd75a8a169012e69a  ov/src.zip" | sha256sum -c -
+      - name: unzip over source and push
+        run: |
+          cd src
+          unzip -oq ../ov/src.zip
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "src: 1.12.5 电子书自动扫描按名称归类 + previous 真切前集" || echo nothing
+          git push || true
