@@ -1,0 +1,60 @@
+name: publish-apk-1.12.0
+
+on:
+  push:
+    paths:
+      - '.release/apk-source-1.12.0.txt'
+      - '.github/workflows/publish-1.12.0.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch apk from cdn mirrors
+        run: |
+          set -eux
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2
+          mkdir -p apk
+          TARGET=68169685
+          for u in $(grep -v '^#' .release/apk-source-1.12.0.txt | sed '/^[[:space:]]*$/d'); do
+            echo "try $u"
+            aria2c -x 8 -s 8 -k 1M --max-tries=3 --timeout=120 --connect-timeout=30 \
+              --allow-overwrite=true --auto-file-renaming=false \
+              -d apk -o QiusuoMedia-1.12.0.apk "$u" || true
+            if [ -f apk/QiusuoMedia-1.12.0.apk ]; then
+              sz=$(stat -c%s apk/QiusuoMedia-1.12.0.apk)
+              echo "got size=$sz"
+              if [ "$sz" = "$TARGET" ]; then break; fi
+              rm -f apk/QiusuoMedia-1.12.0.apk
+            fi
+          done
+          test -f apk/QiusuoMedia-1.12.0.apk
+
+      - name: verify sha256
+        run: |
+          echo "990e988ddccc77d8d99daaaa5512901b7737a47a79e51f91fcbc574fa575852d  apk/QiusuoMedia-1.12.0.apk" | sha256sum -c -
+          ls -l apk/QiusuoMedia-1.12.0.apk
+
+      - name: commit apk
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          # 只留上一版(1.11.0)与当前版(1.12.0)，其余一律清掉
+          for f in apk/QiusuoMedia-*.apk; do
+            case "$f" in
+              apk/QiusuoMedia-1.11.0.apk|apk/QiusuoMedia-1.12.0.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l apk
+          git add -A apk
+          git commit -m "apk: QiusuoMedia 1.12.0 (32) + online book sources" || echo "nothing"
+          git push
