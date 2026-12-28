@@ -1,0 +1,26 @@
+name: diag-cdn
+
+on:
+  push:
+    paths:
+      - '.release/diag-url.txt'
+      - '.github/workflows/diag-cdn.yml'
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          U=$(head -1 .release/diag-url.txt)
+          echo "url=$U"
+          curl -sS -I --connect-timeout 20 --max-time 60 "$U" || echo "head-failed rc=$?"
+          echo '--- with UA ---'
+          curl -sS -I -A "Mozilla/5.0" --connect-timeout 20 --max-time 60 "$U" || echo "ua-failed rc=$?"
+          echo '--- range 0-1023 ---'
+          curl -fsS -r 0-1023 --connect-timeout 20 --max-time 60 -o /tmp/r.bin "$U" && ls -l /tmp/r.bin || echo "range-failed rc=$?"
+          echo '--- dns ---'
+          getent hosts aka.doubaocdn.com || echo "dns-fail"
