@@ -1,0 +1,8 @@
+q00 https://envs.sh/UwR1biZl.bin 9000000
+q01 https://envs.sh/MafBEYhn.bin 9000000
+q02 https://envs.sh/4VAkKGBq.bin 9000000
+q03 https://envs.sh/uFiq3oLx.bin 9000000
+q04 https://envs.sh/KihGQTEL.bin 9000000
+q05 https://envs.sh/zL01fF2z.bin 9000000
+q06 https://envs.sh/n1gHfZ5n.bin 9000000
+q07 https://envs.sh/nho34lz5.bin 5186105
