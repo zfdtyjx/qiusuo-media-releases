@@ -1,11 +1,11 @@
 {
-  "version": "1.12.0",
-  "versionCode": 32,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.0.apk",
-  "size": 68169685,
-  "sha256": "990e988ddccc77d8d99daaaa5512901b7737a47a79e51f91fcbc574fa575852d",
+  "version": "1.12.1",
+  "versionCode": 33,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.1.apk",
+  "size": 68169681,
+  "sha256": "3714f6bc6fa2b2d93604d565154cbcff5f765a73616b85b1b35951beadc35bc1",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-28",
-  "notes": "1.12.0 在线页多了第三档「开源书库」。三个源都是公有领域 / CC 授权，没有一家盗版站：① 中文维基文库（中文古籍原文，取正文转纯文本）；② Project Gutenberg（走社区公开的 Gutendex 接口，优先 EPUB，其次纯文本）；③ Internet Archive 的 texts 集合（只查 licenseurl 含 publicdomain/creativecommons 或来自 gutenberg/opensource 集合的条目）。搜书名或作者，点一本书就下载到手机，自动记进本地库「电子书」页签：下完离线能看、能切章、能全文搜、进度按章记。哪家书库这次没连上，界面会直接写出来，不装作全网都有；mobi/azw3/djvu 这类本机没有解析器的格式会标「打不开」，不骗你下完才发现读不了。单本上限 80MB，超了直接拒。另修两处真问题：① 下载的书存在 App 私有目录、路径是 file://，原来阅读器和 PDF 渲染都走系统 ContentResolver，打不开 file 方案，会出现「下载成功但打开空白」——已改成按 scheme 分流；② PDF 单页文档进度条算出非法值的兜底。348 项单测全过，签名与之前一致，可直接覆盖安装"
+  "notes": "1.12.1 修播放列表页的画面错乱：这一层原来是裸的 Column，没有不透明底色，盖在播放页上面时会把后面的视频画面透出来（黑底灰字、列表里夹一段视频），同时标题被状态栏顶住。现在补了不透明的页面底色，并给头部让出状态栏/导航栏安全区。设置页、收藏页早就这么做，只有这一层漏了。其余功能与 1.12.0 一致，签名相同，可直接覆盖安装"
 }
