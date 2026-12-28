@@ -1,0 +1,49 @@
+name: diag-src-push2
+
+on:
+  push:
+    paths:
+      - '.release/diag-src2.txt'
+      - '.github/workflows/diag-src-push2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe in /tmp
+        run: |
+          set +e
+          OUT=/tmp/diag2.out
+          : > $OUT
+          echo "date=$(date -u)" >> $OUT
+          echo '--- ls-remote (read) ---' >> $OUT
+          git ls-remote "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/zfdtyjx/qiusuo-media.git" HEAD 2>&1 | head -3 >> $OUT
+          echo "rc=$?" >> $OUT
+          echo '--- clone ---' >> $OUT
+          git clone -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/zfdtyjx/qiusuo-media.git" /tmp/qs 2>>$OUT
+          echo "clone rc=$?" >> $OUT
+          if [ -d /tmp/qs/.git ]; then
+            cd /tmp/qs
+            echo "head=$(git rev-parse --short HEAD)" >> $OUT
+            echo 'probe' > .probe
+            git add .probe
+            git -c user.name=qiusuo-bot -c user.email=bot@users.noreply.github.com commit -q -m "probe" 2>>$OUT
+            echo "commit rc=$?" >> $OUT
+            git push origin HEAD:main 2>>$OUT
+            echo "push rc=$?" >> $OUT
+          fi
+          cp $OUT ./src-diag2.out
+          cat ./src-diag2.out
+      - name: commit result
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add src-diag2.out
+          git commit -m "diag: src push probe 2" || echo nothing
+          git push || echo "push-failed"
