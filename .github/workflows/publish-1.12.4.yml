@@ -73,12 +73,12 @@ jobs:
         run: |
           set -eux
           mkdir -p ov
-          U=https://envs.sh/__SRC_URL__
+          U=https://envs.sh/9dXJBN54.zip
           for try in 1 2 3 4 5; do
             curl -fL --connect-timeout 20 --max-time 300 -o ov/src.zip "$U" && break || sleep 5
           done
           test -s ov/src.zip
-          echo "__SRC_SHA__  ov/src.zip" | sha256sum -c -
+          echo "a8d647f6699c6d567f8fa43cfb4ba7857d2867aa8439cd68e1af141406102edb  ov/src.zip" | sha256sum -c -
       - name: unzip over source and push
         run: |
           cd src
