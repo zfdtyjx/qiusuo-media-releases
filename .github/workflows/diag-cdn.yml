@@ -7,6 +7,9 @@ on:
       - '.github/workflows/diag-cdn.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   diag:
     runs-on: ubuntu-latest
@@ -16,11 +19,21 @@ jobs:
       - name: probe
         run: |
           U=$(head -1 .release/diag-url.txt)
-          echo "url=$U"
-          curl -sS -I --connect-timeout 20 --max-time 60 "$U" || echo "head-failed rc=$?"
-          echo '--- with UA ---'
-          curl -sS -I -A "Mozilla/5.0" --connect-timeout 20 --max-time 60 "$U" || echo "ua-failed rc=$?"
-          echo '--- range 0-1023 ---'
-          curl -fsS -r 0-1023 --connect-timeout 20 --max-time 60 -o /tmp/r.bin "$U" && ls -l /tmp/r.bin || echo "range-failed rc=$?"
-          echo '--- dns ---'
-          getent hosts aka.doubaocdn.com || echo "dns-fail"
+          {
+            echo "url=$U"
+            echo "date=$(date -u)"
+            echo '--- head ---'
+            curl -sS -I --connect-timeout 20 --max-time 60 "$U" 2>&1 || echo "head-failed rc=$?"
+            echo '--- head with UA ---'
+            curl -sS -I -A "Mozilla/5.0" --connect-timeout 20 --max-time 60 "$U" 2>&1 || echo "ua-failed rc=$?"
+            echo '--- range 0-1023 ---'
+            curl -fsS -r 0-1023 --connect-timeout 20 --max-time 60 -o /tmp/r.bin "$U" 2>&1 && echo "range-ok $(stat -c%s /tmp/r.bin)" || echo "range-failed rc=$?"
+            echo '--- dns ---'
+            getent hosts aka.doubaocdn.com 2>&1 || echo "dns-fail"
+          } > diag.out 2>&1
+          cat diag.out
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add diag.out
+          git commit -m "diag: cdn probe" || echo nothing
+          git push || true
