@@ -1,0 +1,44 @@
+name: diag-src-push
+
+on:
+  push:
+    paths:
+      - '.release/diag-src.txt'
+      - '.github/workflows/diag-src-push.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: clone and probe push rights
+        run: |
+          {
+            echo "date=$(date -u)"
+            git clone -q --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/zfdtyjx/qiusuo-media.git" src 2>&1 || echo "clone-failed rc=$?"
+            if [ -d src/.git ]; then
+              cd src
+              git rev-parse --short HEAD 2>&1
+              echo 'test' > .push-probe
+              git add .push-probe
+              git -c user.name=qiusuo-bot -c user.email=bot@users.noreply.github.com commit -q -m "probe: push rights" 2>&1 || echo commit-failed
+              git push --dry-run origin HEAD:main 2>&1 || echo "dryrun-failed rc=$?"
+              rm -f .push-probe
+            fi
+            echo '--- overlay fetch ---'
+            mkdir -p ov
+            curl -fsSL --max-time 240 -o ov/src.zip "https://envs.sh/E957GBhD.zip" 2>&1 && echo "zip-ok $(stat -c%s ov/src.zip)" || echo "zip-failed rc=$?"
+            if [ -f ov/src.zip ]; then unzip -l ov/src.zip 2>&1 | tail -5; fi
+          } > src-diag.out 2>&1
+          cat src-diag.out
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add src-diag.out
+          git commit -m "diag: src push probe" || echo nothing
+          git pull --rebase --autostash origin main || true
+          git push || true
