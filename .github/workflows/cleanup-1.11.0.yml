@@ -1,0 +1,51 @@
+name: cleanup-apk-keep-two
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-1.11.0.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: restore previous version 1.10.1
+        run: |
+          set -eux
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aria2
+          if [ ! -f apk/QiusuoMedia-1.10.1.apk ]; then
+            aria2c -x 8 -s 8 -k 1M --max-tries=3 --timeout=120 --connect-timeout=30 \
+              --allow-overwrite=true --auto-file-renaming=false \
+              -d apk -o QiusuoMedia-1.10.1.apk \
+              https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/9b575f8bae8fad19994ccc2b024a7d3b009176fb/apk/QiusuoMedia-1.10.1.apk
+          fi
+          test "$(stat -c%s apk/QiusuoMedia-1.10.1.apk)" = "68087765"
+          echo "d5cc3e87e3d45072a52f80f4d25e988156884c8c48d2c546a01c6317ec26c7a2  apk/QiusuoMedia-1.10.1.apk" | sha256sum -c -
+
+      - name: drop every older apk
+        run: |
+          set -eux
+          cd apk
+          for f in QiusuoMedia-*.apk; do
+            case "$f" in
+              QiusuoMedia-1.10.1.apk|QiusuoMedia-1.11.0.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l
+
+      - name: commit
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A apk
+          git commit -m "chore: keep only latest two apks (1.10.1 + 1.11.0)" || echo "nothing"
+          git push
