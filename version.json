@@ -1,11 +1,11 @@
 {
-  "version": "1.12.1",
-  "versionCode": 33,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.1.apk",
-  "size": 68169681,
-  "sha256": "3714f6bc6fa2b2d93604d565154cbcff5f765a73616b85b1b35951beadc35bc1",
+  "version": "1.12.2",
+  "versionCode": 34,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.2.apk",
+  "size": 68169689,
+  "sha256": "b5920949be7e337f73d476dfe3a942a0283d2f741f4261c475d8555a22042815",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-28",
-  "notes": "1.12.1 修播放列表页的画面错乱：这一层原来是裸的 Column，没有不透明底色，盖在播放页上面时会把后面的视频画面透出来（黑底灰字、列表里夹一段视频），同时标题被状态栏顶住。现在补了不透明的页面底色，并给头部让出状态栏/导航栏安全区。设置页、收藏页早就这么做，只有这一层漏了。其余功能与 1.12.0 一致，签名相同，可直接覆盖安装"
+  "notes": "1.12.2 修「从继续播放点进去不接下一集」。原因：视频只有从本地库那个列表里点击时才带上整张列表，从首页「继续播放」、收藏页、上次播放恢复点进去都只把这一条塞进队列，队列里只有它一集，播完自然没下一集。现在所有视频入口统一走同一套：去全库捞同一部剧的集、按集号排好、从你点的那一集开始，播完自动下一集（Exo 和 VLC 两个引擎都走这条队列）。同时防串剧：剧名相同但不在同一文件夹的，不混成一条队列。348 项单测全过，签名与之前一致，可直接覆盖安装"
 }
