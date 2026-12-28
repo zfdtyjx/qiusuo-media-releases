@@ -1,0 +1,13 @@
+# sha256 of each part, then the whole apk
+p00 a4bc70735d594971
+a4bc70735d594971
+a4bc70735d594971
+URLS
+p00 https://aka.doubaocdn.com/s/OUGSgyWbv9 13000000
+p01 https://aka.doubaocdn.com/s/mdBkvcAdY3 13000000
+p02 https://aka.doubaocdn.com/s/RvhyS0Xsx0 13000000
+p03 https://aka.doubaocdn.com/s/rdJTgCb2O1 13000000
+p04 https://aka.doubaocdn.com/s/KE4NRa7AnV 13000000
+p05 https://aka.doubaocdn.com/s/jANfmmxxd3 3169685
+TOTAL 68169685
+ece673075e2312d8b33d83313f8ca13085167f5fb34599dcbe753dedf393762d

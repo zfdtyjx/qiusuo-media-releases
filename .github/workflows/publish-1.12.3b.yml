@@ -1,0 +1,65 @@
+name: publish-apk-1.12.3b-parts
+
+on:
+  push:
+    paths:
+      - '.release/apk-parts-1.12.3.txt'
+      - '.github/workflows/publish-1.12.3b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apk-1.12.3
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: download parts in parallel
+        run: |
+          set -u
+          mkdir -p parts apk
+          grep -E '^p[0-9]+ https://' .release/apk-parts-1.12.3.txt | while read -r name url want; do
+            (
+              for try in 1 2 3 4 5 6; do
+                curl -fL --connect-timeout 20 --max-time 600 --retry 2 -o parts/$name "$url" && \
+                  [ "$(stat -c%s parts/$name)" = "$want" ] && break
+                echo "retry $name (try $try)" >&2
+                sleep 3
+              done
+            ) &
+          done
+          wait
+          ls -l parts
+          cat parts/p00 parts/p01 parts/p02 parts/p03 parts/p04 parts/p05 > apk/QiusuoMedia-1.12.3.apk
+          echo "total=$(stat -c%s apk/QiusuoMedia-1.12.3.apk)"
+          test "$(stat -c%s apk/QiusuoMedia-1.12.3.apk)" = "68169685"
+
+      - name: verify sha256
+        run: |
+          echo "ece673075e2312d8b33d83313f8ca13085167f5fb34599dcbe753dedf393762d  apk/QiusuoMedia-1.12.3.apk" | sha256sum -c -
+          ls -l apk
+
+      - name: commit apk
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in apk/QiusuoMedia-*.apk; do
+            case "$f" in
+              apk/QiusuoMedia-1.12.2.apk|apk/QiusuoMedia-1.12.3.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l apk
+          git add -A apk
+          git commit -m "apk: QiusuoMedia 1.12.3 (35) previous =真切上一集" || echo "nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break || sleep 5
+          done
