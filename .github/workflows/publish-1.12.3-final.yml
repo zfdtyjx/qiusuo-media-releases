@@ -1,0 +1,88 @@
+name: publish-1.12.3-final
+
+on:
+  push:
+    paths:
+      - '.release/final-1.12.3.txt'
+      - '.github/workflows/publish-1.12.3-final.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apk-1.12.3
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: download parts from envs.sh
+        run: |
+          set -u
+          mkdir -p parts apk
+          grep -E '^q[0-9]+ https://' .release/final-1.12.3.txt | while read -r name url want; do
+            (
+              for try in 1 2 3 4 5; do
+                curl -fL --connect-timeout 20 --max-time 240 --retry 2 -o parts/$name "$url" && \
+                  [ "$(stat -c%s parts/$name)" = "$want" ] && { echo "ok $name"; break; }
+                echo "retry $name($try)" >&2
+                sleep 3
+              done
+            ) &
+          done
+          wait
+          ls -l parts
+          cat parts/q00 parts/q01 parts/q02 parts/q03 parts/q04 parts/q05 parts/q06 parts/q07 > apk/QiusuoMedia-1.12.3.apk
+          echo "total=$(stat -c%s apk/QiusuoMedia-1.12.3.apk)"
+          test "$(stat -c%s apk/QiusuoMedia-1.12.3.apk)" = "68169685"
+          echo "ece673075e2312d8b33d83313f8ca13085167f5fb34599dcbe753dedf393762d  apk/QiusuoMedia-1.12.3.apk" | sha256sum -c -
+      - name: commit apk
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in apk/QiusuoMedia-*.apk; do
+            case "$f" in
+              apk/QiusuoMedia-1.12.2.apk|apk/QiusuoMedia-1.12.3.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l apk
+          git add -A apk
+          git commit -m "apk: QiusuoMedia 1.12.3 (35) previous 真切上一集" || echo nothing
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break || sleep 5
+          done
+
+  src:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: zfdtyjx/qiusuo-media
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: src
+      - name: fetch overlay from envs.sh
+        run: |
+          set -eux
+          mkdir -p ov
+          U=https://envs.sh/9xpbesCh.zip
+          for try in 1 2 3 4; do
+            curl -fL --connect-timeout 20 --max-time 240 --retry 2 -o ov/src.zip "$U" && break || sleep 3
+          done
+          test -s ov/src.zip
+          echo "82833a46423f21ed1fcc6ef6585c86b5d897bf00ce5fb28868d9115c62140610  ov/src.zip" | sha256sum -c -
+      - name: unzip over source and push
+        run: |
+          cd src
+          unzip -oq ../ov/src.zip
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "src: 1.12.3 previous 真切上一集" || echo nothing
+          git push || true
