@@ -1,11 +1,11 @@
 {
-  "version": "1.12.5",
-  "versionCode": 37,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.5.apk",
+  "version": "1.12.6",
+  "versionCode": 38,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.6.apk",
   "size": 68186105,
-  "sha256": "566dc892a078fed926738888f33addf780341869acdfb28616597e76feb5a2af",
+  "sha256": "7837cbffbf90b53ec4e186f7972f0f69f20ccbbcf384e5e2418c8ed2b3592b15",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-28",
-  "notes": "1.12.5：电子书不再要求你手选文件夹，改成自动扫描手机里的 PDF / EPUB / TXT / MD / HTML，按书名自动归类（起重机械 / 电气自动化 / 标准规范 / 手册指南 / 外语工具 / 教材教辅 / 健康医学 / 计算机 / 人文社科 / 工程施工），书架按分类分组带组头，搜索能命中书名、目录名、分类名；之前手动导入过的同一本不会重复出现。安卓 11 起读别人的文档要「所有文件访问」：书架点「开全盘权限」在系统页开一次，回来点「自动扫描」就全了；不开也能用，只是只扫到系统索引里那部分，界面会如实写。另外「上一集」不再回本集片头，点它就真切到前一集；「继续播放」等所有入口都按剧集顺序连播。364 项单测全过，签名与之前一致，可直接覆盖安装"
+  "notes": "1.12.6：书架上的文档可以左滑移除了（背景红条写「移除」，弹框标题也是「从书架移除《书名》？」）。书只从书架撤记录，手机里的 PDF/EPUB 原文件不动，想删文件去文件管理器。自动归类不变：PDF/EPUB/TXT/MD/HTML 自动扫描、按书名归到起重机械 / 电气自动化 / 标准规范 / 手册指南 / 外语工具 / 教材教辅 / 健康医学 / 计算机 / 人文社科 / 工程施工，认不出按目录名、再按格式，书架按分类分组带组头；同一本不会重复出现（file:// 与旧 document:// 按「书名+大小」去重）。签名与历版一致，可直接覆盖安装"
 }
