@@ -1,11 +1,11 @@
 {
-  "version": "1.11.0",
-  "versionCode": 31,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.11.0.apk",
-  "size": 68136917,
-  "sha256": "4e47ebbb1329b74ff7ebff5765187469226d59ca6326b7a725c4195c6ee09afa",
+  "version": "1.12.0",
+  "versionCode": 32,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.0.apk",
+  "size": 68169685,
+  "sha256": "990e988ddccc77d8d99daaaa5512901b7737a47a79e51f91fcbc574fa575852d",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-28",
-  "notes": "1.11.0 加了电子书。本地库多第三个页签「电子书」，点「添加书籍文件夹」用系统文件选择器挑一个目录授权（安卓 13 以后系统不给 App 直接翻 PDF/EPUB/TXT，只能这样授权一次、以后都有用）。能直接读的：TXT/MD（自动认编码，GBK 老书也不乱码，按「第X章 / Chapter N / 序言」切章节）、EPUB（解压后按章显示，目录取自书里自带的 nav/ncx，图片能显示）、PDF（系统渲染器逐页翻）。mobi、azw3、cbz、djvu、chm 会老实列出来并标「没内置解析器，打不开」。每本书打开就有目录，目录顶部是这本书的「建议检索词」（书名 + 章节名 + 正文高频词），点一下直接进书内检索；TXT 和 EPUB 支持全文找、按章跳，PDF 只能按页翻（系统渲染器不提供取字，这点不糊弄）。字号 A-/A+ 记在设置里，阅读进度按章记住，退出再进接着看。书架上的删除只把这本书从书架移除，手机里的文件不动。另修三处：EPUB 内图片需要放开同源文件访问才显示；PDF 只有一页时进度条会算出非法值；扫描书籍时不再对每个文件反查父目录（大目录快不少）"
+  "notes": "1.12.0 在线页多了第三档「开源书库」。三个源都是公有领域 / CC 授权，没有一家盗版站：① 中文维基文库（中文古籍原文，取正文转纯文本）；② Project Gutenberg（走社区公开的 Gutendex 接口，优先 EPUB，其次纯文本）；③ Internet Archive 的 texts 集合（只查 licenseurl 含 publicdomain/creativecommons 或来自 gutenberg/opensource 集合的条目）。搜书名或作者，点一本书就下载到手机，自动记进本地库「电子书」页签：下完离线能看、能切章、能全文搜、进度按章记。哪家书库这次没连上，界面会直接写出来，不装作全网都有；mobi/azw3/djvu 这类本机没有解析器的格式会标「打不开」，不骗你下完才发现读不了。单本上限 80MB，超了直接拒。另修两处真问题：① 下载的书存在 App 私有目录、路径是 file://，原来阅读器和 PDF 渲染都走系统 ContentResolver，打不开 file 方案，会出现「下载成功但打开空白」——已改成按 scheme 分流；② PDF 单页文档进度条算出非法值的兜底。348 项单测全过，签名与之前一致，可直接覆盖安装"
 }
