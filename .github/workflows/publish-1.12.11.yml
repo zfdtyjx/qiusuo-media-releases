@@ -1,0 +1,62 @@
+name: publish-1.12.11
+
+on:
+  push:
+    paths:
+      - '.release/apk-1.12.11.txt'
+      - '.github/workflows/publish-1.12.11.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-1.12.11
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: download parts one by one
+        run: |
+          set -eux
+          mkdir -p parts apk
+          while read -r name url want; do
+            ok=0
+            for try in 1 2 3 4 5 6; do
+              if curl -fL --connect-timeout 20 --max-time 300 --retry 2 -o "parts/$name" "$url" \
+                 && [ "$(stat -c%s parts/$name)" = "$want" ]; then
+                ok=1
+                break
+              fi
+              echo "retry $name try=$try" >&2
+              sleep 5
+            done
+            test "$ok" = "1"
+            sleep 2
+          done < <(grep -E '^q[0-9]+ https://' .release/apk-1.12.11.txt)
+          ls parts | wc -l
+          ls parts/q* | sort | xargs cat > apk/QiusuoMedia-1.12.11.apk
+          echo "total=$(stat -c%s apk/QiusuoMedia-1.12.11.apk)"
+          test "$(stat -c%s apk/QiusuoMedia-1.12.11.apk)" = "68186105"
+          echo "977b8d7bc49620ca6b8ae0544ef162275402ff3819ca873214c91988da2edcac  apk/QiusuoMedia-1.12.11.apk" | sha256sum -c -
+      - name: commit apk (留上一版 1.12.10 + 当前 1.12.11)
+        run: |
+          git config user.name "qiusuo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in apk/QiusuoMedia-*.apk; do
+            case "$f" in
+              apk/QiusuoMedia-1.12.10.apk|apk/QiusuoMedia-1.12.11.apk) ;;
+              *) rm -f "$f" ;;
+            esac
+          done
+          ls -l apk
+          git add -A apk
+          git commit -m "apk: QiusuoMedia 1.12.11 (43) 音乐播放顺序与随机修正" || echo nothing
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break || sleep 5
+          done
