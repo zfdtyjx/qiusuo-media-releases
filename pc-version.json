@@ -1,9 +1,9 @@
 {
-  "version": "1.12.16",
-  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.16-Setup.exe",
-  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.16-Setup.exe",
-  "size": 65661854,
-  "sha256": "cedcc356ff8deedef57285ae976aa919625310facdee68cbd928d86aa1fc3a8a",
-  "notes": "PC 1.12.16：轻量增量更新上线。以前点更新只能下 62MB 整包，现在按文件做差量：只下真正变了的文件（通常几 MB），下载前校验大小和 SHA-256，逐文件再校验一遍，退出后替换、自动重启。下载走多镜像（GitHub raw / jsDelivr / gh-proxy / ghproxy.net）并支持断点续传，某个源慢或不通会自动换源。装的是别的版本、或者补丁拿不到，自动退回完整安装包，不会卡住。设置页还能看到更新详情与 SHA-256。",
-  "publishedAt": "2026-12-31T08:40:57+01:00"
+  "version": "1.12.17",
+  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.17-Setup.exe",
+  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.17-Setup.exe",
+  "size": 65655097,
+  "sha256": "11b483aa237c5e6d97057b1b5fefdc2dc476b75515728b530289ba1d9a91515f",
+  "notes": "PC 1.12.17：更新详情里能直接看到\"轻量包有多大、几个文件\"，设置页底部也会显示；点「下载并安装」优先走差量包（本版 1.12.16→1.12.17 只有几 MB 以内），拿不到补丁才退回完整包。这一版本身就是为了验证整条增量链路：装 1.12.16 的机器点更新，只下载变化的文件，校验大小和 SHA-256，退出后替换再自动重启。",
+  "publishedAt": "2026-12-31T08:47:32+01:00"
 }
