@@ -1,9 +1,9 @@
 {
-  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.15-Setup.exe",
-  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.15-Setup.exe",
-  "version": "1.12.15",
-  "sha256": "c291506e0d9e01cd35090bf805ebacaefa58d569f4b9a9bf1f6a60d1a236cc35",
-  "size": 65649748,
-  "publishedAt": "2026-12-31T08:25:42+01:00",
-  "notes": "PC 1.12.15：按手机版补齐功能（在线开源书库/老唱片广播/老电影纪录/离线缓存/内置阅读器TXT-MD-HTML-EPUB/音效5预设/睡眠定时/A-B重复/检查更新详情+下载安装+SHA校验）；修播放时窗口标题与侧栏不跟手；播放条排版不再挤压"
+  "version": "1.12.16",
+  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.16-Setup.exe",
+  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.16-Setup.exe",
+  "size": 65661854,
+  "sha256": "cedcc356ff8deedef57285ae976aa919625310facdee68cbd928d86aa1fc3a8a",
+  "notes": "PC 1.12.16：轻量增量更新上线。以前点更新只能下 62MB 整包，现在按文件做差量：只下真正变了的文件（通常几 MB），下载前校验大小和 SHA-256，逐文件再校验一遍，退出后替换、自动重启。下载走多镜像（GitHub raw / jsDelivr / gh-proxy / ghproxy.net）并支持断点续传，某个源慢或不通会自动换源。装的是别的版本、或者补丁拿不到，自动退回完整安装包，不会卡住。设置页还能看到更新详情与 SHA-256。",
+  "publishedAt": "2026-12-31T08:40:57+01:00"
 }

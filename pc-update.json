@@ -1,0 +1,47 @@
+{
+  "version": "1.12.16",
+  "notes": "PC 1.12.16：轻量增量更新上线。以前点更新只能下 62MB 整包，现在按文件做差量：只下真正变了的文件（通常几 MB），下载前校验大小和 SHA-256，逐文件再校验一遍，退出后替换、自动重启。下载走多镜像（GitHub raw / jsDelivr / gh-proxy / ghproxy.net）并支持断点续传，某个源慢或不通会自动换源。装的是别的版本、或者补丁拿不到，自动退回完整安装包，不会卡住。设置页还能看到更新详情与 SHA-256。",
+  "full": {
+    "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.16-Setup.exe",
+    "size": 65661854,
+    "sha256": "cedcc356ff8deedef57285ae976aa919625310facdee68cbd928d86aa1fc3a8a"
+  },
+  "patches": [
+    {
+      "from": "1.12.15",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.16.zip"
+      ],
+      "size": 359900,
+      "sha256": "6a09265a6b2a63710697c441d1f919c65175e2a2d953a8e8b2112319b7f7bcf4",
+      "files": [
+        {
+          "p": "QiusuoMedia.exe",
+          "s": 448000,
+          "h": "de673ba17a3b035194f672fda114dcb269fcae22aad03fcf8933273062bc5cce"
+        },
+        {
+          "p": "app\\.jpackage.xml",
+          "s": 275,
+          "h": "d92b75609234889ec4427e100cf669f55375a923cf59271d808d65fcc4757235"
+        },
+        {
+          "p": "app\\QiusuoMedia.cfg",
+          "s": 219,
+          "h": "c9dab029b5a1de1ff2f50815231057742a7acb50e3a8a284c1cd9d5e347e6cc2"
+        },
+        {
+          "p": "app\\QiusuoPC.jar",
+          "s": 141482,
+          "h": "e33a9f2f80589181cc154068c58d14ec0445c5fa9b9dab8f3bb67c496c2b9b63"
+        }
+      ],
+      "deletes": []
+    }
+  ]
+}
