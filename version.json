@@ -1,11 +1,11 @@
 {
-  "version": "1.12.12",
-  "versionCode": 44,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.12.apk",
-  "size": 68186105,
-  "sha256": "2e12473ed852f1cc10f7ed712f3c09aca66b95286ae03a229b0d640c96ba9787",
+  "version": "1.12.13",
+  "versionCode": 45,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.13.apk",
+  "size": 68202489,
+  "sha256": "bdda9c0de48713c253a9b9af994263928e504f1a5e9e59276fe4113f32a7b95a",
   "minAppVersion": "1.0.0",
   "channel": "stable",
-  "publishedAt": "2026-12-30",
-  "notes": "1.12.12：修「点播放顺序按钮就自己开始播」的问题。本地库-音乐那栏播放顺序（顺序播放/列表循环/单曲循环/随机播放）以前为了点了有动静，会顺手从头开播；现在改成只切模式、只弹一行提示，不动播放：没在放就安静停着，正在放就继续放，不会跳回第一首。音乐页的播放模式按钮、设置里的模式选项行为一致（只改模式）。视频不受影响。签名与手机上现装版本完全一致（同一把钥匙），可直接覆盖安装，不用卸载"
+  "publishedAt": "2026-12-31",
+  "notes": "1.12.13：手机端本地文件阅读两个硬问题一起修好。①PDF 以前只能点「下一页」一页一页翻，现在改成上下滑动连续看，滑到哪记到哪；顶部显示「第 X / Y 页」，底部有上一页/下一页，中间「跳页」可直接输页码跳，目录里点任意一页也能直接过去。②Word 文档以前点开只会提示「没有内置解析器」，现在 .docx 能直接读：正文按段落一行一行排出来，能上下滑、能搜书内关键词、A-/A+ 调字号，表格按「型号 | M900」这种一列一列拼在一行。旧版 .doc（97 二进制格式）不在解析范围，会明确说明原因并给一个「用其它应用打开」的按钮交给手机上的 Office/WPS。签名与现装版本同一把钥匙，可直接覆盖安装"
 }
