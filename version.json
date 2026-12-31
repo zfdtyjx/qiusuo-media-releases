@@ -1,11 +1,11 @@
 {
-  "version": "1.12.13",
-  "versionCode": 45,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.13.apk",
+  "version": "1.12.14",
+  "versionCode": 46,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.14.apk",
   "size": 68202489,
-  "sha256": "bdda9c0de48713c253a9b9af994263928e504f1a5e9e59276fe4113f32a7b95a",
+  "sha256": "b31c18a62e69e4638b2c49ba3967ecfb51fab70ab3ba727989bbe50048383a81",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2026-12-31",
-  "notes": "1.12.13：手机端本地文件阅读两个硬问题一起修好。①PDF 以前只能点「下一页」一页一页翻，现在改成上下滑动连续看，滑到哪记到哪；顶部显示「第 X / Y 页」，底部有上一页/下一页，中间「跳页」可直接输页码跳，目录里点任意一页也能直接过去。②Word 文档以前点开只会提示「没有内置解析器」，现在 .docx 能直接读：正文按段落一行一行排出来，能上下滑、能搜书内关键词、A-/A+ 调字号，表格按「型号 | M900」这种一列一列拼在一行。旧版 .doc（97 二进制格式）不在解析范围，会明确说明原因并给一个「用其它应用打开」的按钮交给手机上的 Office/WPS。签名与现装版本同一把钥匙，可直接覆盖安装"
+  "notes": "1.12.14：首页「继续播放」改成音乐、文本、视频各一张，最多三张，只挑最近打开过的那条。① 已经播完的不再上首页：播到结尾（或离结尾不足 5 秒）会打一个「已播完」标记，这条就不会赖在首页；以后想再看，进本地库点它还是从头上播。② 三种类型各占一张，同一类型只显示最近打开的那一条，以前一口气铺 12 张的问题没了。③ 文本卡也能直接点：显示「读到第 N 章」，点开直接进阅读器接着看。④ 30 天没打开过的不占位置；在线流条目仍然不进首页"
 }
