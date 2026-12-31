@@ -1,9 +1,9 @@
 {
-  "version": "1.12.17",
-  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.17-Setup.exe",
-  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.17-Setup.exe",
-  "size": 65655097,
-  "sha256": "11b483aa237c5e6d97057b1b5fefdc2dc476b75515728b530289ba1d9a91515f",
-  "notes": "PC 1.12.17：更新详情里能直接看到\"轻量包有多大、几个文件\"，设置页底部也会显示；点「下载并安装」优先走差量包（本版 1.12.16→1.12.17 只有几 MB 以内），拿不到补丁才退回完整包。这一版本身就是为了验证整条增量链路：装 1.12.16 的机器点更新，只下载变化的文件，校验大小和 SHA-256，退出后替换再自动重启。",
-  "publishedAt": "2026-12-31T08:47:32+01:00"
+  "version": "1.12.18",
+  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.18-Setup.exe",
+  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.18-Setup.exe",
+  "size": 65657738,
+  "sha256": "e47c4f3da82a0fb1cbddfe23ca60ea56e823a7e272efe9425d75c9ae2c2c646e",
+  "notes": "PC 1.12.18：更新清单改成多镜像并行取、按版本号取最高的那份。原先按顺序\"第一个能连上就用\"，遇到 jsDelivr 缓存旧清单、GitHub raw 又不通时，会把新版本误判成\"已是最新\"（点更新没反应）。现在 raw / jsDelivr / fastly / gcore / gh-proxy / ghproxy.net 六个源并行问，取版本最高的，12 秒封顶。差量更新照常：只下变化的文件，校验后替换重启。",
+  "publishedAt": "2026-12-31T08:54:38+01:00"
 }
