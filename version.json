@@ -1,11 +1,11 @@
 {
-  "version": "1.12.21",
-  "versionCode": 53,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.21.apk",
-  "size": 82801081,
-  "sha256": "db145863e79f4505ab9ed6649157022a2eb35a1f81dea7b3b86f340ab1926abb",
+  "version": "1.12.22",
+  "versionCode": 54,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.22.apk",
+  "size": 91214305,
+  "sha256": "3a2c7ae7a7898f2efddc441c10e443458bcf6b08d6f8937d8e7da8de7f7c906b",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2027-01-01",
-  "notes": "1.12.21：手机端 PDF 也能书内检索（离线 OCR）。① PDF 是图片页、系统渲染器不提供取字，所以改为在本机做一次文字识别建索引：点阅读页右上放大镜 → 面板里点「开始建索引」，全在本机算、不联网不上传，按页存本地，可暂停、可退出后接着建、可清空重建。② 建好后搜关键词（多个词空格隔开、同时出现才算命中），结果按「第 N 页 + 那段原文」列出，点一条直接跳到那页并在命中位置画黄框，顶部「上一处/下一处」一路翻。③ 索引只覆盖建过的页，面板里写明已索引 X/Y 页。④ TXT/MD/DOCX/EPUB 的检索与上一版一致。⑤ 包体从 68MB 涨到 82MB，是因为中文 OCR 模型打进包里（这样不用连 Google 服务、国产手机也能跑）。"
+  "notes": "1.12.22：PDF 书籍检索改成和电脑浏览器一样的取字方式。① 电子版 PDF 打开时直接读文件自带的文字层（跟你电脑上 Chrome/Edge 搜 PDF 是同一原理），一本几百页的书几秒建完索引，取字准、不会认错字；打开书就自动开始，不用再手点。② 扫描件/图纸本身没有文字层，那部分自动回退到上一版的本机 OCR（不联网、不上传）。③ 目录升级：PDF 自带大纲（书签）的，目录里按书内章节名和层级列出来，点哪章跳哪页；没有大纲的书仍按页列。④ 检索仍是多关键词空格隔开、同时出现才算命中，结果点一条跳到那页并在命中位置画黄框，顶部上一处/下一处连着翻。⑤ 包体从 82MB 涨到 91MB，是加了 PDF 文字层/字体解析库（pdfbox-android）。"
 }
