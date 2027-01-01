@@ -1,11 +1,11 @@
 {
-  "version": "1.12.18",
-  "versionCode": 50,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.18.apk",
+  "version": "1.12.19",
+  "versionCode": 51,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.19.apk",
   "size": 68202489,
-  "sha256": "ecc5ca05d06e7c1ebb1e8c52d8491798e4c834bfd3b8c34ae2baf77b0c7740d0",
+  "sha256": "29de321f0cb5a13b761523c514bda2124ab7c9673c1626491815c85f6c84969e",
   "minAppVersion": "1.0.0",
   "channel": "stable",
   "publishedAt": "2027-01-01",
-  "notes": "1.12.18：首页「继续播放」改成竖着一列，跟着页面往下滑，不再左右横滑。每张卡占满一行：左上角标类型和「第N集」，右上角是时长（书显示读到第几章），下面是标题和进度条。按剧集保留多条的逻辑不变：同一部剧只留最近没看完的那一集，不同剧各留一张，最多 8 张。"
+  "notes": "1.12.19：正在播放页加了删除按钮。① 音乐播放页顶栏（返回键右边）多了垃圾桶图标，正在放这首不喜欢直接删，不用退回列表左滑找。② 视频播放页顶栏（关闭键右侧）同样加了删除键，删的是当前这集。③ 删除前照旧弹确认框，写清是本地文件还是离线缓存、删了会怎样；删的是正在播的内容时会立即停播退出播放页。④ 其余规则不变。"
 }
