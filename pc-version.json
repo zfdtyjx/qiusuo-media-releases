@@ -1,9 +1,9 @@
 {
-  "version": "1.12.19",
-  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.19-Setup.exe",
-  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.19-Setup.exe",
-  "size": 65681249,
-  "sha256": "2a311f042f9ad194a660b8a2e2e807ec2c95fbe3347c28793312bdd69a2f4fce",
-  "notes": "PC 1.12.19：本地库改成整台电脑扫描 + 后台自动增量发现新内容。视频默认扫描所有本地磁盘（自动跳过 Windows、Program Files、AppData 和开发缓存目录），本机实测首次全量 5 个盘扫出 60,080 个视频约 61 秒；之后每 5 分钟增量核对一次、切回窗口超过 20 秒也会补查，二次扫描约 10 秒，新加或删除的视频会自动更新到列表。扫描全程在后台线程运行，不卡界面，状态栏显示进度；设置页新增「视频扫描整台电脑」「后台自动发现新内容」两个开关。6 万条的列表改成批量刷新，搜索加 180ms 防抖。轻量更新照常：只下变化的文件，校验后替换重启。",
-  "publishedAt": "2027-01-01T06:39:33+01:00"
+  "version": "1.12.20",
+  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.20-Setup.exe",
+  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.20-Setup.exe",
+  "size": 65681972,
+  "sha256": "96abbe06d962c8afe0f0c7c586e5c42dad57383a6cb75548bc221e31a70b244d",
+  "notes": "PC 1.12.20：1.12.19 的整机视频扫描和后台增量功能不变，补齐轻量更新整包校验。上一版客户端读增量清单时把字段名读成了旧名，导致整包 SHA-256 为空、只验了包内单文件哈希；现在优先读 sha256 并兼容旧字段，下载补丁后同时核对整包大小和整包 SHA-256，不符自动切换镜像，全部失败回退完整安装包。本机实测 1.12.19→1.12.20 增量包已按 SHA-256 校验通过。",
+  "publishedAt": "2027-01-01T06:45:24+01:00"
 }

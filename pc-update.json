@@ -1,152 +1,188 @@
 {
-  "version": "1.12.19",
-  "notes": "PC 1.12.19：本地库改成整台电脑扫描 + 后台自动增量发现新内容。视频默认扫描所有本地磁盘（自动跳过 Windows、Program Files、AppData 和开发缓存目录），本机实测首次全量 5 个盘扫出 60,080 个视频约 61 秒；之后每 5 分钟增量核对一次、切回窗口超过 20 秒也会补查，二次扫描约 10 秒，新加或删除的视频会自动更新到列表。扫描全程在后台线程运行，不卡界面，状态栏显示进度；设置页新增「视频扫描整台电脑」「后台自动发现新内容」两个开关。6 万条的列表改成批量刷新，搜索加 180ms 防抖。轻量更新照常：只下变化的文件，校验后替换重启。",
+  "version": "1.12.20",
+  "notes": "PC 1.12.20：1.12.19 的整机视频扫描和后台增量功能不变，补齐轻量更新整包校验。上一版客户端读增量清单时把字段名读成了旧名，导致整包 SHA-256 为空、只验了包内单文件哈希；现在优先读 sha256 并兼容旧字段，下载补丁后同时核对整包大小和整包 SHA-256，不符自动切换镜像，全部失败回退完整安装包。本机实测 1.12.19→1.12.20 增量包已按 SHA-256 校验通过。",
   "full": {
-    "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.19-Setup.exe",
-    "size": 65681249,
-    "sha256": "2a311f042f9ad194a660b8a2e2e807ec2c95fbe3347c28793312bdd69a2f4fce"
+    "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.20-Setup.exe",
+    "size": 65681972,
+    "sha256": "96abbe06d962c8afe0f0c7c586e5c42dad57383a6cb75548bc221e31a70b244d"
   },
   "patches": [
     {
-      "from": "1.12.18",
-      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip",
+      "from": "1.12.19",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip",
       "urls": [
-        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip",
-        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip",
-        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip",
-        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.19.zip"
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.19-to-1.12.20.zip"
       ],
-      "size": 377023,
-      "sha256": "cc0f9fba6a4684cd9fc1958f49803a13a05fe431d73ebd8a7851f6c56c440f65",
+      "size": 377055,
+      "sha256": "80ea83e650c10f77b6ea21d5dd7096c75f3fb9ade538aebe86eff24cec813965",
       "files": [
         {
           "p": "QiusuoMedia.exe",
           "s": 448000,
-          "h": "43c82d722eca7ca7a11db1091f4dceec153309527258286a9ece0c3b82d06fbf"
+          "h": "d955dd16caf7d60949c517ffd4bbbeae4c34dcc57f40beca2f86c6def8a217e8"
         },
         {
           "p": "app\\.jpackage.xml",
           "s": 275,
-          "h": "020b7429a0a55ec4a8df80c69278583c3aae60a3609e68bcbaec439090eaa63c"
+          "h": "40c5725ad1a5764807deb7345458ecdddf9d9a2f293b80624c3da1fd95389518"
         },
         {
           "p": "app\\QiusuoMedia.cfg",
           "s": 219,
-          "h": "b17193105870f3e91a0cda199a229ebd603031094cebe93d33dcfc04c5068ffe"
+          "h": "95be1aca1ab1d23188092993b03c732e3801a6880efcc00ccd90a7aefe532b99"
         },
         {
           "p": "app\\QiusuoPC.jar",
-          "s": 159367,
-          "h": "a7f481d2e53930a821a29debf3f61c7bd11f9260f0207c807906c3552dc32548"
+          "s": 159402,
+          "h": "8c9726da5e85a69e054dfc0152480d398aee0fd2448c42643c019f6bb17ebe92"
+        }
+      ],
+      "deletes": []
+    },
+    {
+      "from": "1.12.18",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip",
+      "urls": [
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.18-to-1.12.20.zip"
+      ],
+      "size": 377055,
+      "sha256": "80ea83e650c10f77b6ea21d5dd7096c75f3fb9ade538aebe86eff24cec813965",
+      "files": [
+        {
+          "p": "QiusuoMedia.exe",
+          "s": 448000,
+          "h": "d955dd16caf7d60949c517ffd4bbbeae4c34dcc57f40beca2f86c6def8a217e8"
+        },
+        {
+          "p": "app\\.jpackage.xml",
+          "s": 275,
+          "h": "40c5725ad1a5764807deb7345458ecdddf9d9a2f293b80624c3da1fd95389518"
+        },
+        {
+          "p": "app\\QiusuoMedia.cfg",
+          "s": 219,
+          "h": "95be1aca1ab1d23188092993b03c732e3801a6880efcc00ccd90a7aefe532b99"
+        },
+        {
+          "p": "app\\QiusuoPC.jar",
+          "s": 159402,
+          "h": "8c9726da5e85a69e054dfc0152480d398aee0fd2448c42643c019f6bb17ebe92"
         }
       ],
       "deletes": []
     },
     {
       "from": "1.12.17",
-      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip",
       "urls": [
-        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip",
-        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip",
-        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip",
-        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.19.zip"
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.17-to-1.12.20.zip"
       ],
-      "size": 377023,
-      "sha256": "cc0f9fba6a4684cd9fc1958f49803a13a05fe431d73ebd8a7851f6c56c440f65",
+      "size": 377055,
+      "sha256": "80ea83e650c10f77b6ea21d5dd7096c75f3fb9ade538aebe86eff24cec813965",
       "files": [
         {
           "p": "QiusuoMedia.exe",
           "s": 448000,
-          "h": "43c82d722eca7ca7a11db1091f4dceec153309527258286a9ece0c3b82d06fbf"
+          "h": "d955dd16caf7d60949c517ffd4bbbeae4c34dcc57f40beca2f86c6def8a217e8"
         },
         {
           "p": "app\\.jpackage.xml",
           "s": 275,
-          "h": "020b7429a0a55ec4a8df80c69278583c3aae60a3609e68bcbaec439090eaa63c"
+          "h": "40c5725ad1a5764807deb7345458ecdddf9d9a2f293b80624c3da1fd95389518"
         },
         {
           "p": "app\\QiusuoMedia.cfg",
           "s": 219,
-          "h": "b17193105870f3e91a0cda199a229ebd603031094cebe93d33dcfc04c5068ffe"
+          "h": "95be1aca1ab1d23188092993b03c732e3801a6880efcc00ccd90a7aefe532b99"
         },
         {
           "p": "app\\QiusuoPC.jar",
-          "s": 159367,
-          "h": "a7f481d2e53930a821a29debf3f61c7bd11f9260f0207c807906c3552dc32548"
+          "s": 159402,
+          "h": "8c9726da5e85a69e054dfc0152480d398aee0fd2448c42643c019f6bb17ebe92"
         }
       ],
       "deletes": []
     },
     {
       "from": "1.12.16",
-      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip",
       "urls": [
-        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip",
-        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip",
-        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip",
-        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.19.zip"
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.16-to-1.12.20.zip"
       ],
-      "size": 377023,
-      "sha256": "cc0f9fba6a4684cd9fc1958f49803a13a05fe431d73ebd8a7851f6c56c440f65",
+      "size": 377055,
+      "sha256": "80ea83e650c10f77b6ea21d5dd7096c75f3fb9ade538aebe86eff24cec813965",
       "files": [
         {
           "p": "QiusuoMedia.exe",
           "s": 448000,
-          "h": "43c82d722eca7ca7a11db1091f4dceec153309527258286a9ece0c3b82d06fbf"
+          "h": "d955dd16caf7d60949c517ffd4bbbeae4c34dcc57f40beca2f86c6def8a217e8"
         },
         {
           "p": "app\\.jpackage.xml",
           "s": 275,
-          "h": "020b7429a0a55ec4a8df80c69278583c3aae60a3609e68bcbaec439090eaa63c"
+          "h": "40c5725ad1a5764807deb7345458ecdddf9d9a2f293b80624c3da1fd95389518"
         },
         {
           "p": "app\\QiusuoMedia.cfg",
           "s": 219,
-          "h": "b17193105870f3e91a0cda199a229ebd603031094cebe93d33dcfc04c5068ffe"
+          "h": "95be1aca1ab1d23188092993b03c732e3801a6880efcc00ccd90a7aefe532b99"
         },
         {
           "p": "app\\QiusuoPC.jar",
-          "s": 159367,
-          "h": "a7f481d2e53930a821a29debf3f61c7bd11f9260f0207c807906c3552dc32548"
+          "s": 159402,
+          "h": "8c9726da5e85a69e054dfc0152480d398aee0fd2448c42643c019f6bb17ebe92"
         }
       ],
       "deletes": []
     },
     {
       "from": "1.12.15",
-      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip",
+      "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip",
       "urls": [
-        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip",
-        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip",
-        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip",
-        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.19.zip"
+        "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip",
+        "https://cdn.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip",
+        "https://fastly.jsdelivr.net/gh/zfdtyjx/qiusuo-media-releases/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip",
+        "https://ghproxy.net/https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-update-1.12.15-to-1.12.20.zip"
       ],
-      "size": 377023,
-      "sha256": "cc0f9fba6a4684cd9fc1958f49803a13a05fe431d73ebd8a7851f6c56c440f65",
+      "size": 377055,
+      "sha256": "80ea83e650c10f77b6ea21d5dd7096c75f3fb9ade538aebe86eff24cec813965",
       "files": [
         {
           "p": "QiusuoMedia.exe",
           "s": 448000,
-          "h": "43c82d722eca7ca7a11db1091f4dceec153309527258286a9ece0c3b82d06fbf"
+          "h": "d955dd16caf7d60949c517ffd4bbbeae4c34dcc57f40beca2f86c6def8a217e8"
         },
         {
           "p": "app\\.jpackage.xml",
           "s": 275,
-          "h": "020b7429a0a55ec4a8df80c69278583c3aae60a3609e68bcbaec439090eaa63c"
+          "h": "40c5725ad1a5764807deb7345458ecdddf9d9a2f293b80624c3da1fd95389518"
         },
         {
           "p": "app\\QiusuoMedia.cfg",
           "s": 219,
-          "h": "b17193105870f3e91a0cda199a229ebd603031094cebe93d33dcfc04c5068ffe"
+          "h": "95be1aca1ab1d23188092993b03c732e3801a6880efcc00ccd90a7aefe532b99"
         },
         {
           "p": "app\\QiusuoPC.jar",
-          "s": 159367,
-          "h": "a7f481d2e53930a821a29debf3f61c7bd11f9260f0207c807906c3552dc32548"
+          "s": 159402,
+          "h": "8c9726da5e85a69e054dfc0152480d398aee0fd2448c42643c019f6bb17ebe92"
         }
       ],
       "deletes": []
