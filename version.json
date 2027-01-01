@@ -1,11 +1,11 @@
 {
-  "version": "1.12.17",
-  "versionCode": 49,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.17.apk",
+  "version": "1.12.18",
+  "versionCode": 50,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.18.apk",
   "size": 68202489,
-  "sha256": "bf12fc55abec7bebcfb01d5171042763621381dc375e26ccd678f5497586d4a3",
+  "sha256": "ecc5ca05d06e7c1ebb1e8c52d8491798e4c834bfd3b8c34ae2baf77b0c7740d0",
   "minAppVersion": "1.0.0",
   "channel": "stable",
-  "publishedAt": "2026-12-31",
-  "notes": "1.12.17：① 首页删掉和别处重复的「功能入口」区块（本地视频/音乐、开源在线资源、离线缓存，这些入口在底部导航和「我的」里都有）。② 继续播放改成按剧集留多条：同一部剧只留最近没看完的那一集，不同剧各留一张卡，卡片标出「视频 · 第N集」，最多 8 张，按打开时间从新到旧。例如两部剧分别看到第10集、第7集，两张卡都在。③ 每张卡仍然只收没播完的（播到结尾、离结尾不到5秒、旧数据播完归零的都剔除），30 天没打开、在线流不进首页。"
+  "publishedAt": "2027-01-01",
+  "notes": "1.12.18：首页「继续播放」改成竖着一列，跟着页面往下滑，不再左右横滑。每张卡占满一行：左上角标类型和「第N集」，右上角是时长（书显示读到第几章），下面是标题和进度条。按剧集保留多条的逻辑不变：同一部剧只留最近没看完的那一集，不同剧各留一张，最多 8 张。"
 }
