@@ -1,9 +1,9 @@
 {
-  "version": "1.12.18",
-  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.18-Setup.exe",
-  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.18-Setup.exe",
-  "size": 65657738,
-  "sha256": "e47c4f3da82a0fb1cbddfe23ca60ea56e823a7e272efe9425d75c9ae2c2c646e",
-  "notes": "PC 1.12.18：更新清单改成多镜像并行取、按版本号取最高的那份。原先按顺序\"第一个能连上就用\"，遇到 jsDelivr 缓存旧清单、GitHub raw 又不通时，会把新版本误判成\"已是最新\"（点更新没反应）。现在 raw / jsDelivr / fastly / gcore / gh-proxy / ghproxy.net 六个源并行问，取版本最高的，12 秒封顶。差量更新照常：只下变化的文件，校验后替换重启。",
-  "publishedAt": "2026-12-31T08:54:38+01:00"
+  "version": "1.12.19",
+  "url": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.19-Setup.exe",
+  "setupUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/pc/QiusuoMedia-PC-1.12.19-Setup.exe",
+  "size": 65681249,
+  "sha256": "2a311f042f9ad194a660b8a2e2e807ec2c95fbe3347c28793312bdd69a2f4fce",
+  "notes": "PC 1.12.19：本地库改成整台电脑扫描 + 后台自动增量发现新内容。视频默认扫描所有本地磁盘（自动跳过 Windows、Program Files、AppData 和开发缓存目录），本机实测首次全量 5 个盘扫出 60,080 个视频约 61 秒；之后每 5 分钟增量核对一次、切回窗口超过 20 秒也会补查，二次扫描约 10 秒，新加或删除的视频会自动更新到列表。扫描全程在后台线程运行，不卡界面，状态栏显示进度；设置页新增「视频扫描整台电脑」「后台自动发现新内容」两个开关。6 万条的列表改成批量刷新，搜索加 180ms 防抖。轻量更新照常：只下变化的文件，校验后替换重启。",
+  "publishedAt": "2027-01-01T06:39:33+01:00"
 }
