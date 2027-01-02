@@ -1,11 +1,11 @@
 {
-  "version": "1.12.22",
-  "versionCode": 54,
-  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.22.apk",
-  "size": 91214305,
-  "sha256": "3a2c7ae7a7898f2efddc441c10e443458bcf6b08d6f8937d8e7da8de7f7c906b",
+  "version": "1.12.23",
+  "versionCode": 55,
+  "apkUrl": "https://raw.githubusercontent.com/zfdtyjx/qiusuo-media-releases/main/apk/QiusuoMedia-1.12.23.apk",
+  "size": 91230689,
+  "sha256": "1b4a5fb3ae3fbee70c41b63aeaea30f3eb0fb39e938eb83b1721d0e06b91b3ea",
   "minAppVersion": "1.0.0",
   "channel": "stable",
-  "publishedAt": "2027-01-01",
-  "notes": "1.12.22：PDF 书籍检索改成和电脑浏览器一样的取字方式。① 电子版 PDF 打开时直接读文件自带的文字层（跟你电脑上 Chrome/Edge 搜 PDF 是同一原理），一本几百页的书几秒建完索引，取字准、不会认错字；打开书就自动开始，不用再手点。② 扫描件/图纸本身没有文字层，那部分自动回退到上一版的本机 OCR（不联网、不上传）。③ 目录升级：PDF 自带大纲（书签）的，目录里按书内章节名和层级列出来，点哪章跳哪页；没有大纲的书仍按页列。④ 检索仍是多关键词空格隔开、同时出现才算命中，结果点一条跳到那页并在命中位置画黄框，顶部上一处/下一处连着翻。⑤ 包体从 82MB 涨到 91MB，是加了 PDF 文字层/字体解析库（pdfbox-android）。"
+  "publishedAt": "2027-01-02",
+  "notes": "1.12.23：开源书库这一页重做，搜不出书的问题已修。① 根因：Project Gutenberg 用的社区接口 gutendex 带搜索参数会挂死（实测 60 秒 0 字节），而三家书库原来是排队搜，一家卡住后面能用的结果全被堵住——这就是点了「搜书」一直空白的原因。现在换成 Gutenberg 官方 OPDS 目录，三家改成同时搜、谁先回来先显示，单家 10 秒连不上就算失败，不再拖累整页。② 中文查询：Gutenberg 的检索索引只认英文词（官方接口对「红楼梦」直接返回 No records），所以中文时这一家跳过并如实标注「不参与中文检索」，中文书走中文维基文库 + Internet Archive；要查英文书就输英文书名或作者。③ 页面重排：三个入口不再挤成竖排单字，改为一行可横向滑动；整段书库说明压成一行、要看细节点「说明」；加了共几条 + 每家这次的状态（条数/失败/跳过）+ 失败可重试 + 没搜到时给几个现成词（红楼梦、论语、三国演义…）点一下就搜。④ 结果卡片重排：书名加粗两行、作者/语言/年份/来源一行、许可缩成短标签，右边一个「下载」或「EPUB」小标，不再是空白一片。⑤ 点书下载时才去该书详情 feed 挑真实存在的 EPUB/纯文本（不瞎猜），只有 HTML 的条目抓下来自动转纯文本给你读。⑥ 搜索词改了会打断旧请求，不会两次结果混着上屏。"
 }
